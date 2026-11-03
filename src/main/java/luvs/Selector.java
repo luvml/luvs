@@ -18,7 +18,7 @@ public final class Selector implements CharSequence,
     private final CharSequence[] parts;
 
     private Selector(CharSequence... parts) {
-        this.parts = luvx.NameOnlyCharSeq.requireText(parts, "selector(...)"); // PROTOTYPE
+        this.parts = luvx.NameOnlyCharSeq.requireText(parts, "selector(...)");
     }
 
     /**
@@ -36,7 +36,7 @@ public final class Selector implements CharSequence,
      *        → "table th, table td { ... }"
      */
     public static Selector grouping(CharSequence... selectors) {
-        luvx.NameOnlyCharSeq.requireText(selectors, "grouping(...)"); // PROTOTYPE
+        luvx.NameOnlyCharSeq.requireText(selectors, "grouping(...)");
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < selectors.length; i++) {
             if (i > 0) sb.append(", ");

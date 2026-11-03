@@ -13,7 +13,7 @@ public final class CssProperty implements CssPropertyFrag {
 
     public CssProperty(String name, CharSequence value) {
         this.name = Objects.requireNonNull(name, "Property name cannot be null").trim();
-        this.value = luvx.NameOnlyCharSeq.requireText(Objects.requireNonNull(value, "Property value cannot be null"), "CSS property " + name); // PROTOTYPE
+        this.value = luvx.NameOnlyCharSeq.requireText(Objects.requireNonNull(value, "Property value cannot be null"), "CSS property " + name);
         if (this.name.isEmpty()) {
             throw new IllegalArgumentException("Property name cannot be empty.");
         }

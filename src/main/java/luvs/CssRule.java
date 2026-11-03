@@ -14,7 +14,7 @@ public non-sealed class CssRule implements CssRuleFrag {
     private final CssPropertyFrag[] properties;
 
     public CssRule(CharSequence selector, CssPropertyFrag... properties) {
-        this.selector = luvx.NameOnlyCharSeq.requireText(selector, "CSS rule selector"); // PROTOTYPE
+        this.selector = luvx.NameOnlyCharSeq.requireText(selector, "CSS rule selector");
         this.properties = properties;
     }
     
