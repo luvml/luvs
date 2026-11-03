@@ -9,7 +9,7 @@ Type-safe CSS in Java. The Java you write mirrors the CSS it produces, with comp
 <dependency>
 	<groupId>io.github.luvml</groupId>
 	<artifactId>luvs</artifactId>
-	<version>2.1</version>
+	<version>2.5</version>
 </dependency>
 ```
 
