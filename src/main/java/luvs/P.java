@@ -300,11 +300,13 @@ public final class P {
     public static CssPropertyFrag rotate(CharSequence value) { return prop("rotate", value); }
     public static CssPropertyFrag scale(CharSequence value) { return prop("scale", value); }
     public static CssPropertyFrag translate(CharSequence value) { return prop("translate", value); }
+    public static CssPropertyFrag translate_(CharSequence value) { return translate(value); } // name is also an HTML attribute
 
     public static CssPropertyFrag filter(CharSequence value) { return prop("filter", value); }
 
     // --- Pseudo-element content ---
     public static CssPropertyFrag content(CharSequence value) { return prop("content", value); }
+    public static CssPropertyFrag content_(CharSequence value) { return content(value); } // name is also an HTML attribute
 
     // --- CSS Counters ---
     public static CssPropertyFrag counter_reset(CharSequence value) { return prop("counter-reset", value); }
@@ -759,6 +761,7 @@ public final class P {
 
     // --- @page Properties (Print) ---
     public static CssPropertyFrag size(CharSequence value) { return prop("size", value); }
+    public static CssPropertyFrag size_(CharSequence value) { return size(value); } // name is also an HTML attribute
     public static CssPropertyFrag marks(CharSequence value) { return prop("marks", value); }
     public static CssPropertyFrag bleed(CharSequence value) { return prop("bleed", value); }
 
