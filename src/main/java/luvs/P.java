@@ -14,6 +14,7 @@ public final class P {
 
     /** Converts CharSequence to string, using delegatedCharSeqVal() for DelegatedCharSeq objects */
     private static String toStr(CharSequence value) {
+        luvx.NameOnlyCharSeq.requireText(value, "P value"); // PROTOTYPE: a luvml fragment is a CharSequence in name only
         return (value instanceof luvx.DelegatedCharSeq)
             ? ((luvx.DelegatedCharSeq) value).delegatedCharSeqVal()
             : value.toString();
