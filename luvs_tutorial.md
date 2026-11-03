@@ -41,7 +41,11 @@ import luvs.*;                     // CssClass, CssVariable, CssRules, P, V
 
 import static luvml.E.*;           // only in a file that also builds HTML
 import static luvml.A.*;
+import static luvml.Frags.*;       // frags(..), if_(..)
+import luvx.Frag_I;
 ```
+
+This block is complete: with it nothing needs qualifying.
 
 Keyframes, `CssComment`, `CssEmptyLine` have their own static imports, shown where used. Put your code in a named package: Java cannot import from the default package, so `import static app.Styles.*;` needs `package app;`.
 
@@ -50,7 +54,7 @@ Keyframes, `CssComment`, `CssEmptyLine` have their own static imports, shown whe
 All of these import sets can sit in one file. Four things to know:
 
 - **`color(..)` and `border(..)` are CSS.** The obsolete HTML attributes of the same name live in `luvml.legacy.A`. Five CSS properties share their name with a modern HTML attribute and have a `_` form: `width_`, `height_`, `content_`, `size_`, `translate_`. Typed values work either way (`width(px(10))`), but a string needs the `_` form: `width_("100%")`. If javac says `HtmlAttribute cannot be converted to CssPropertyFrag`, that is the cause. Plain `width("48")` is the `img` attribute.
-- **`opacity` and `rotate` exist in both `P` (the property) and `V` (a filter / transform value).** Write `P.opacity(0.5)` and `V.rotate(deg(2))`. `scale(1.05)` and `translate(x, y)` resolve by themselves.
+- **Inside an enum that implements `CssClass`**, its pseudo-class methods hide the luvml attributes of the same name: in markup there, write `checked_(..)`, `disabled_()`, `required_()`, `placeholder_(..)`, `name_(..)`.
 - **A tag selector and your own `CssClass` constant with the same name are ambiguous** (`footer`, `nav`, `main`, `content`). Every tag has a `_` form: `footer_`. Inside the enum that declares the constant, the bare name already means your constant.
 - **`div` the element (`luvml.E`) and `div` the selector (`HtmlTag`) coexist**: one is a method, the other a constant.
 
@@ -184,16 +188,14 @@ Always `.ref()`: `color(primary_color)` writes the bare name `primary_color`. Wi
 ```java
 import static luvs.Keyframes.*;
 
-var fadeIn = keyframes("fadeIn", from(P.opacity(0)), to(P.opacity(1)));
+var fadeIn = keyframes("fadeIn", from(opacity(0)), to(opacity(1)));
 var bounce = keyframes("bounce",
     frame(0, transform(translateY(ZERO))),
     frame(50, transform(translateY(px(-20)))),
     frame(100, transform(translateY(ZERO))));
 
-rules(fadeIn, card.____(animation(fadeIn.getName(), s(0.5), EASE_IN_OUT)))     // animation: fadeIn 0.5s ease-in-out
+rules(fadeIn, card.____(animation(fadeIn, s(0.5), EASE_IN_OUT)))     // animation: fadeIn 0.5s ease-in-out
 ```
-
-Pass `fadeIn.getName()`, not `fadeIn`: the `animation(..)` overloads take any `CharSequence`, but a `Keyframes` object passed there writes its whole `@keyframes` block into the property (known bug, see below).
 
 ## Media queries
 
@@ -238,8 +240,3 @@ public enum AppStyles implements CssClass {
 ```
 
 Start with the page in a luvml-only file and the styles in a luvs-only file, sharing only the enum. Combine several enums with `rules(AppStyles.appRules(), FormStyles.formRules())`. Co-locating markup and styles in one component, dedicated style files and the rest are in [luvs_patterns.md](luvs_patterns.md). A complete page with variables, hover states and a reset: [luvs_example.md](luvs_example.md).
-
-## Known bugs
-
-- **`CssRule.rule(cssClassEnum, ...)` renders the selector without the dot** (`card {` instead of `.card {`). Write `cssClassEnum.____(...)`, or `CssRule.rule(cssClassEnum.getSelector(), ...)`. Tracked as luvs PRP 10.
-- **`animation(keyframes, ...)` writes the whole `@keyframes` block into the property** instead of the name. Use `keyframes.getName()`.

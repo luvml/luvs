@@ -27,6 +27,11 @@ public non-sealed class CssRule implements CssRuleFrag {
         return new CssRule(selector, properties);
     }   
 
+    /** A CssClass as the selector means its class selector: rule(card, ..) gives .card { .. } (luvs PRP 10). */
+    public static CssRule rule(CssClass cssClass, CssPropertyFrag... properties) {
+        return new CssRule(cssClass.getSelector(), properties);
+    }
+
     /**
      * Renders the rule into a formatted CSS string with indentation.
      */

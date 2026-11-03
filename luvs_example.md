@@ -32,9 +32,9 @@ public class TodoApp {
             todo_list.____(display(FLEX), flex_direction(COLUMN), gap(rem(0.5))),
             todo_item.____(padding(rem(1)), background(WHITE), border_radius(px(8)), transition(TRANSFORM, s(0.2))),
             todo_item.hover().____(transform(translateY(px(-2)))),
-            completed.____(P.opacity(0.6), text_decoration("line-through")),
+            completed.____(opacity(0.6), text_decoration("line-through")),
             add_btn.____(background(accent.ref()), color(WHITE), border("none"), cursor(POINTER)),
-            add_btn.disabled().____(P.opacity(0.5), cursor(NOT_ALLOWED))
+            add_btn.disabled().____(opacity(0.5), cursor(NOT_ALLOWED))
         );
     }
 

@@ -151,7 +151,7 @@ public static CssRules buttonVariant(CssClass cls, String bg, String hoverBg) {
         cls.____(background(bg), color(WHITE), border(NONE), padding(rem(0.75), rem(1.5)),
                  border_radius(px(6)), cursor(POINTER), transition("background 0.2s")),
         cls.hover().____(background(hoverBg)),
-        cls.disabled().____(P.opacity(0.5), cursor(NOT_ALLOWED)));
+        cls.disabled().____(opacity(0.5), cursor(NOT_ALLOWED)));
 }
 
 rules(

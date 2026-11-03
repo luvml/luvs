@@ -513,7 +513,8 @@ public final class V {
         return new Filter("invert(" + amount + ")");
     }
 
-    public static Filter opacity(Number amount) {
+    public static Filter opacityFilter(Number amount) // the filter function; opacity(..) is the CSS property (P)
+    {
         return new Filter("opacity(" + amount + ")");
     }
 
