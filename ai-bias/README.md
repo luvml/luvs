@@ -16,26 +16,26 @@
 
        java -cp "../target/classes;<luvml jar>;<luvx-base jar>;<luvx-char_sequence jar>" Grader.java tasks.txt answers/min1-tasks.txt answers/tut1-tasks.txt ...
 
-   (`;` on Windows, `:` elsewhere; luvml 2.6, luvx-base 2.6, luvx-char_sequence 2.5.) It prints the score per answer file, every miss (COMPILE with javac's message, WRONG CSS with what was written, THROWS) and, for several files, a table of the misses per task.
+   (`;` on Windows, `:` elsewhere; luvml 2.7, luvx-base 2.7, luvx-char_sequence 2.5.) It prints the score per answer file, every miss (COMPILE with javac's message, WRONG CSS with what was written, THROWS) and, for several files, a table of the misses per task.
 
 A miss several runs share is an entry for `ai-expectations.md`: change the API to meet it, or teach it in the tutorial, then measure again with fresh runs.
 
 ## Results
 
-2026-12-06, Claude Haiku, two runs per prompt.
+2026-12-06, Claude Haiku, two runs per prompt. "2.6" is luvs 2.6 with luvml 2.7 (which writes a class constant in `class_(..)` as luvs does).
 
 The same answers (runs 1 and 2), graded against luvs 2.5 and then 2.6:
 
-- minimal prompt: 14 and 10 of 50 became 44 and 43; held out, 5 and 4 of 30 became 28 and 28
-- tutorial: 36 and 36 of 50 became 48 and 50; held out, 18 and 15 of 30 became 29 and 29
+- minimal prompt: 14 and 10 of 50 became 44 and 43; held out, 5 and 4 of 30 became 29 and 29
+- tutorial: 36 and 36 of 50 became 48 and 50; held out, 18 and 15 of 30 became 30 and 30
 
 Fresh runs written for 2.6 and its tutorial (runs 3 and 4), graded against 2.6:
 
-- minimal prompt: 39 and 43 of 50; held out, 25 and 27 of 30
-- tutorial: 50 and 50 of 50; held out, 29 and 29 of 30 (the one miss in each is `.btn-primary`)
+- minimal prompt: 39 and 43 of 50; held out, 26 and 28 of 30
+- tutorial: 50 and 50 of 50; held out, 30 and 30 of 30
 
 `results/` holds the grader's whole output for every run against 2.5 and against 2.6. Most of what the minimal-prompt runs still miss is not a name: `child(li)` where the CSS has a descendant, or a variable called like a method (`primary(hex(..))`).
 
-In 2.5 three answers compiled and wrote wrong CSS: `font_weight(600)` wrote `font-weight: 6`, `transition(BACKGROUND_COLOR, s(0.2), EASE, TRANSFORM, s(0.2), EASE)` wrote `background-color 0.2s, ease transform, 0.2s ease`, and `btn_primary` for `.btn-primary` wrote `.btn_primary`. The first two are fixed; the third is taught (a class is named exactly as its constant).
+In 2.5 three answers compiled and wrote wrong CSS: `font_weight(600)` wrote `font-weight: 6`, `transition(BACKGROUND_COLOR, s(0.2), EASE, TRANSFORM, s(0.2), EASE)` wrote `background-color 0.2s, ease transform, 0.2s ease`, and `btn_primary` for `.btn-primary` wrote `.btn_primary`. All three are fixed (a `_` in a class constant is a `-`, a double `__` stays).
 
-What is left: a class with a hyphen (`.btn-primary`), `content("")` (the luvml `meta` attribute; the CSS property is `content_`), ids (`selector("#app")`), and the universal selector written `ALL` or `ANY` instead of `$all` when the model has not read the tutorial.
+What is left: `content("")` (the luvml `meta` attribute; the CSS property is `content_`), ids (`selector("#app")`), and the universal selector written `ALL` or `ANY` instead of `$all` when the model has not read the tutorial.

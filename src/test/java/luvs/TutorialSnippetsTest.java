@@ -45,7 +45,7 @@ class TutorialSnippetsTest {
         assertEquals(".card[disabled] { color: red; }", css(Cls.card.withAttr("disabled").____(color(RED))));
         assertEquals(".card:target { color: red; }", css(Cls.card.asSelector().target().____(color(RED))));
         assertEquals("#app { color: red; }", css(selector("#app").____(color(RED))));
-        assertEquals(".btn_primary { color: red; }", css(Cls.btn_primary.____(color(RED))));
+        assertEquals(".btn-primary { color: red; }", css(Cls.btn_primary.____(color(RED))));
         assertEquals("color: var(--primary-color, #000);", css(color(var(Theme.primary_color, "#000"))));
         var spin = keyframes("spin", from(transform(rotate(deg(0)))), to(transform(rotate(deg(360)))));
         assertEquals(".spinner { animation: spin 1s linear infinite; }", css(Cls.spinner.____(animation(spin, s(1), LINEAR, INFINITE))));

@@ -1,22 +1,12 @@
 # Keyword values a model writes as V constants (WRAP, ITALIC, SPACE_BETWEEN): property, then its keywords.
 # Taken from the value definitions of the CSS specifications for the properties people write every day.
-# Each keyword must be a constant whose text is the keyword: upper case, hyphens as underscores (space-between -> SPACE_BETWEEN).
+# Each keyword is a constant whose text is the keyword: upper case, hyphens as underscores (space-between -> SPACE_BETWEEN).
 # light, dark, portrait, landscape are MQ constants (MQ.DARK ...), which the tutorial's import block also brings.
+# A [section] names the generated class (TablesGenerator); a keyword V already has (V itself, an enum alias in VAliases,
+# CssPropNames) or MQ has is not repeated. Regenerate with mvn test -Dtest=GeneratedTablesTest -Dluvs.regenerate=true.
+
+[VKeywordsText] text and font properties
 all-properties: inherit initial unset revert revert-layer auto none normal
-display: block inline inline-block flex inline-flex grid inline-grid flow-root contents list-item table table-row table-cell table-column table-caption table-header-group table-footer-group table-row-group table-column-group inline-table ruby
-position: static relative absolute fixed sticky
-float: left right inline-start inline-end
-clear: both
-visibility: visible hidden collapse
-overflow: scroll clip
-box-sizing: content-box border-box
-flex-direction: row row-reverse column column-reverse
-flex-wrap: nowrap wrap wrap-reverse
-justify-content: flex-start flex-end center space-between space-around space-evenly start end stretch left right
-align-items: baseline first last self-start self-end anchor-center
-place-content: safe unsafe
-grid-auto-flow: dense
-grid-template-columns: subgrid masonry min-content max-content fit-content
 text-align: justify match-parent
 text-transform: uppercase lowercase capitalize full-width
 text-decoration-line: underline overline line-through blink
@@ -38,6 +28,29 @@ font-kerning: auto
 font-size: xx-small x-small small medium large x-large xx-large xxx-large smaller larger
 list-style-type: disc circle square decimal decimal-leading-zero lower-alpha upper-alpha lower-roman upper-roman lower-latin upper-latin lower-greek
 list-style-position: inside outside
+direction: ltr rtl
+writing-mode: horizontal-tb vertical-rl vertical-lr sideways-rl sideways-lr
+unicode-bidi: embed isolate bidi-override isolate-override plaintext
+content: open-quote close-quote no-open-quote no-close-quote
+text-rendering: optimizespeed optimizelegibility geometricprecision
+text-orientation: mixed upright sideways
+color: transparent currentcolor
+
+[VKeywordsLayout] layout, box, background, cursor, animation and other properties
+display: block inline inline-block flex inline-flex grid inline-grid flow-root contents list-item table table-row table-cell table-column table-caption table-header-group table-footer-group table-row-group table-column-group inline-table ruby
+position: static relative absolute fixed sticky
+float: left right inline-start inline-end
+clear: both
+visibility: visible hidden collapse
+overflow: scroll clip
+box-sizing: content-box border-box
+flex-direction: row row-reverse column column-reverse
+flex-wrap: nowrap wrap wrap-reverse
+justify-content: flex-start flex-end center space-between space-around space-evenly start end stretch left right
+align-items: baseline first last self-start self-end anchor-center
+place-content: safe unsafe
+grid-auto-flow: dense
+grid-template-columns: subgrid masonry min-content max-content fit-content
 border-style: hidden solid double dotted dashed groove ridge inset outset
 border-collapse: separate
 table-layout: fixed
@@ -66,16 +79,12 @@ scrollbar-width: thin
 scrollbar-gutter: stable both-edges
 overscroll-behavior: contain
 touch-action: manipulation pan-x pan-y pinch-zoom
-direction: ltr rtl
-writing-mode: horizontal-tb vertical-rl vertical-lr sideways-rl sideways-lr
-unicode-bidi: embed isolate bidi-override isolate-override plaintext
 mix-blend-mode: multiply screen overlay darken lighten color-dodge color-burn hard-light soft-light difference exclusion hue saturation color luminosity plus-lighter
 isolation: isolate
 image-rendering: crisp-edges pixelated smooth high-quality
 transform-style: flat preserve-3d
 transform-box: content-box border-box fill-box stroke-box view-box
 backface-visibility: visible hidden
-content: open-quote close-quote no-open-quote no-close-quote
 content-visibility: visible hidden
 contain: content size inline-size
 container-type: size inline-size
@@ -84,7 +93,5 @@ break-before: page column always left right recto verso
 box-decoration-break: slice clone
 forced-color-adjust: preserve-parent-color
 print-color-adjust: economy exact
-text-rendering: optimizespeed optimizelegibility geometricprecision
-text-orientation: mixed upright sideways
 field-sizing: fixed content
-color: transparent currentcolor
+nth-child: odd even

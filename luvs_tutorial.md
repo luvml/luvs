@@ -13,6 +13,8 @@ Type-safe CSS in Java. The Java you write mirrors the CSS it produces, with comp
 </dependency>
 ```
 
+With luvml, use luvml 2.7 or later, which writes a class constant in `class_(..)` the way luvs does.
+
 GitHub repo: https://github.com/luvml/luvml. Related: **[luvml](../luvml/luvml_tutorial.md)** (type-safe HTML; read its "Names" section too, the two libraries share one import set).
 
 ## Looking things up: `jacli`
@@ -102,7 +104,7 @@ For a property the DSL lacks, `prop("-webkit-line-clamp", "3")` is the escape ha
 Selectors are built fluently from `HtmlTag` constants and your `CssClass` enums, then `____(...)` closes the selector like an opening brace and takes the properties. Never write the selector as a string.
 
 ```java
-enum Cls implements CssClass { container, card, btn, active }      // enum name = CSS class name; statically imported, so written bare below
+enum Cls implements CssClass { container, card, btn, active }      // enum name = CSS class name (_ as -); statically imported, so written bare below
 
 container.____(display(FLEX), gap(rem(1)))                         // .container { ... }
 container.child(div).____(...)                                     // .container > div
@@ -123,7 +125,7 @@ highlight("match").____(...), word.highlight("match")              // ::highligh
 selector("#app").____(...)                                         // an id: style by class where you can
 ```
 
-**A class is named exactly as its constant**: `btn_primary` is `.btn_primary`, never `.btn-primary` (only `CssVariable` turns `_` into `-`). Use the same constant in HTML, `class_(btn_primary)`, and the names match. A hyphenated name that must match CSS or scripts written elsewhere: `selector(".btn-primary")`.
+**A `_` in a class constant is a `-` in CSS**, as in a `CssVariable`: `btn_primary` is `.btn-primary`; a double `__` stays, so `card__title` is `.card__title`. luvml 2.7's `class_(btn_primary)` writes the same `btn-primary` (luvml 2.6 wrote `btn_primary`: use luvs 2.6 with luvml 2.7). A script that adds the class by hand writes `btn-primary`, or better `btn_primary.getClassName()`.
 
 Use the class in HTML with `class_(Cls.container, Cls.card)`. Chainable on `HtmlTag`, `CssClass` and `Selector`: pseudo-classes `hover() focus() focusVisible() focusWithin() active() visited() disabled() checked() firstChild() lastChild() onlyChild() firstOfType() lastOfType() nthChild(..) nthOfType(..) nthLastChild(..) not(..) notHover() has(..) where(..) placeholderShown() userInvalid() popoverOpen()`, pseudo-elements `before() after() firstLine() firstLetter() placeholder() selection() backdrop() fileSelectorButton() highlight(..)`, each hyphenated one also in snake_case (`focus_visible()`), attribute selectors `withAttr(name)`, `withAttr(name, value)`, `__(name, value)`, `__type(v)`, `__data(k, v)`, `attrStartsWith / attrEndsWith / attrSubstring / attrContains / attrDashMatch` (also `attr_starts_with` ...). Tags and selectors also have `attr(..) target() link() open() lang(..) dir(..) is(..) marker() part(..)` and `and(..)` (`btn.hover().and(active)` is `.btn:hover.active`); a class reaches them through `card.asSelector()`. `selector("...")` with a raw string exists only for what the chain cannot say; run `jacli api --name <pseudo-or-combinator>` first, because a raw string loses rename-symbol and find-all-references on the class names inside it.
 

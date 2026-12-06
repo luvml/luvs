@@ -20,7 +20,7 @@ import org.junit.jupiter.api.Test;
  * Each line was a compile error or wrong CSS in luvs 2.5.
  */
 class AiGuessTest {
-    enum Cls implements CssClass { card, btn, active, stack, stripes, word, btn_primary }
+    enum Cls implements CssClass { card, btn, active, stack, stripes, word, btn_primary, card__title }
     enum Theme implements CssVariable { primary, gap_size }
 
     static void css(String expected, CharSequence actual) {
@@ -39,9 +39,10 @@ class AiGuessTest {
         css("content: none;", content_(NONE));
         css("content: attr(data-label);", content_("attr(data-label)"));
         assertThrows(IllegalArgumentException.class, () -> Cls.stack.child(ALL));
-        // taught, not changed: a class is its constant's name, in CSS and in luvml's class_(..) alike
-        css(".btn_primary { color: red; }", Cls.btn_primary.____(color(RED)));
-        assertEquals("<p class=\"btn_primary\"></p>", luvml.o.HtmlRenderer.asString(p(class_(Cls.btn_primary))));
+        css(".btn-primary { color: red; }", Cls.btn_primary.____(color(RED)));
+        css(".card__title { color: red; }", Cls.card__title.____(color(RED)));
+        css(".btn-primary:hover, .card__title { color: red; }", Cls.btn_primary.hover().or(Cls.card__title).____(color(RED)));
+        assertEquals("<p class=\"btn-primary card__title\"></p>", luvml.o.HtmlRenderer.asString(p(class_(Cls.btn_primary, Cls.card__title))));
     }
 
     @Test

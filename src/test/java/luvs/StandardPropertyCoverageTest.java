@@ -2,9 +2,8 @@ package luvs;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import java.io.*;
+import java.io.IOException;
 import java.lang.reflect.*;
-import java.nio.charset.StandardCharsets;
 import java.util.*;
 import org.junit.jupiter.api.Test;
 
@@ -13,18 +12,13 @@ import org.junit.jupiter.api.Test;
  * keyword of css-keywords.txt a constant; new names do not collide with luvml's or hide P's inside a CssClass enum.
  */
 class StandardPropertyCoverageTest {
-    static final Set<String> JAVA_KEYWORDS = Set.of("continue", "float", "default", "static", "final", "import", "package");
-
+    /** A list's entries without its comments and [section] lines. */
     static List<String> lines(String resource) throws IOException {
-        try (var in = new BufferedReader(new InputStreamReader(StandardPropertyCoverageTest.class.getResourceAsStream("/" + resource), StandardCharsets.UTF_8))) {
-            return in.lines().map(String::trim).filter(l -> !l.isEmpty() && !l.startsWith("#")).toList();
-        }
+        return TablesGenerator.lines(resource).stream().filter(l -> !l.startsWith("[")).toList();
     }
 
-    /** The property's name in snake_case; _ after a Java keyword, and rotate_ because rotate(..) is the transform function. */
     static String guess(String property) {
-        var name = property.replaceFirst("^-", "").replace('-', '_');
-        return JAVA_KEYWORDS.contains(name) || name.equals("rotate") ? name + "_" : name;
+        return TablesGenerator.javaName(property);
     }
 
     static String render(String function, String value) throws Exception {
