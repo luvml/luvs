@@ -1,0 +1,83 @@
+package luvs;
+
+/** Part of {@link P}, which inherits these: the CSS properties of Inline Layout, Rhythmic Sizing, Line Grid, Fonts, Writing Modes, Text, Ruby Annotation Layout, Text Decoration on the W3C list (all-properties.en.json, REC/CR/CRD/WD). Use them as P's: import static luvs.P.*. */
+public abstract class PText extends PLayout {
+    PText() {}
+
+    public static CssPropertyFrag alignment_baseline(CharSequence value) { return new CssProperty("alignment-baseline", value); }
+    public static CssPropertyFrag baseline_shift(CharSequence value) { return new CssProperty("baseline-shift", value); }
+    public static CssPropertyFrag baseline_source(CharSequence value) { return new CssProperty("baseline-source", value); }
+    public static CssPropertyFrag block_step(CharSequence value) { return new CssProperty("block-step", value); }
+    public static CssPropertyFrag block_step_align(CharSequence value) { return new CssProperty("block-step-align", value); }
+    public static CssPropertyFrag block_step_insert(CharSequence value) { return new CssProperty("block-step-insert", value); }
+    public static CssPropertyFrag block_step_round(CharSequence value) { return new CssProperty("block-step-round", value); }
+    public static CssPropertyFrag block_step_size(CharSequence value) { return new CssProperty("block-step-size", value); }
+    public static CssPropertyFrag box_snap(CharSequence value) { return new CssProperty("box-snap", value); }
+    public static CssPropertyFrag dominant_baseline(CharSequence value) { return new CssProperty("dominant-baseline", value); }
+    public static CssPropertyFrag font_feature_settings(CharSequence value) { return new CssProperty("font-feature-settings", value); }
+    public static CssPropertyFrag font_kerning(CharSequence value) { return new CssProperty("font-kerning", value); }
+    public static CssPropertyFrag font_language_override(CharSequence value) { return new CssProperty("font-language-override", value); }
+    public static CssPropertyFrag font_optical_sizing(CharSequence value) { return new CssProperty("font-optical-sizing", value); }
+    public static CssPropertyFrag font_palette(CharSequence value) { return new CssProperty("font-palette", value); }
+    public static CssPropertyFrag font_size_adjust(CharSequence value) { return new CssProperty("font-size-adjust", value); }
+    public static CssPropertyFrag font_synthesis(CharSequence value) { return new CssProperty("font-synthesis", value); }
+    public static CssPropertyFrag font_synthesis_position(CharSequence value) { return new CssProperty("font-synthesis-position", value); }
+    public static CssPropertyFrag font_synthesis_small_caps(CharSequence value) { return new CssProperty("font-synthesis-small-caps", value); }
+    public static CssPropertyFrag font_synthesis_style(CharSequence value) { return new CssProperty("font-synthesis-style", value); }
+    public static CssPropertyFrag font_synthesis_weight(CharSequence value) { return new CssProperty("font-synthesis-weight", value); }
+    public static CssPropertyFrag font_variant_alternates(CharSequence value) { return new CssProperty("font-variant-alternates", value); }
+    public static CssPropertyFrag font_variant_caps(CharSequence value) { return new CssProperty("font-variant-caps", value); }
+    public static CssPropertyFrag font_variant_east_asian(CharSequence value) { return new CssProperty("font-variant-east-asian", value); }
+    public static CssPropertyFrag font_variant_emoji(CharSequence value) { return new CssProperty("font-variant-emoji", value); }
+    public static CssPropertyFrag font_variant_ligatures(CharSequence value) { return new CssProperty("font-variant-ligatures", value); }
+    public static CssPropertyFrag font_variant_numeric(CharSequence value) { return new CssProperty("font-variant-numeric", value); }
+    public static CssPropertyFrag font_variant_position(CharSequence value) { return new CssProperty("font-variant-position", value); }
+    public static CssPropertyFrag font_variation_settings(CharSequence value) { return new CssProperty("font-variation-settings", value); }
+    public static CssPropertyFrag font_width(CharSequence value) { return new CssProperty("font-width", value); }
+    public static CssPropertyFrag glyph_orientation_vertical(CharSequence value) { return new CssProperty("glyph-orientation-vertical", value); }
+    public static CssPropertyFrag hyphenate_character(CharSequence value) { return new CssProperty("hyphenate-character", value); }
+    public static CssPropertyFrag hyphenate_limit_chars(CharSequence value) { return new CssProperty("hyphenate-limit-chars", value); }
+    public static CssPropertyFrag hyphenate_limit_last(CharSequence value) { return new CssProperty("hyphenate-limit-last", value); }
+    public static CssPropertyFrag hyphenate_limit_lines(CharSequence value) { return new CssProperty("hyphenate-limit-lines", value); }
+    public static CssPropertyFrag hyphenate_limit_zone(CharSequence value) { return new CssProperty("hyphenate-limit-zone", value); }
+    public static CssPropertyFrag initial_letter_align(CharSequence value) { return new CssProperty("initial-letter-align", value); }
+    public static CssPropertyFrag initial_letter_wrap(CharSequence value) { return new CssProperty("initial-letter-wrap", value); }
+    public static CssPropertyFrag inline_sizing(CharSequence value) { return new CssProperty("inline-sizing", value); }
+    public static CssPropertyFrag line_fit_edge(CharSequence value) { return new CssProperty("line-fit-edge", value); }
+    public static CssPropertyFrag line_grid(CharSequence value) { return new CssProperty("line-grid", value); }
+    public static CssPropertyFrag line_height_step(CharSequence value) { return new CssProperty("line-height-step", value); }
+    public static CssPropertyFrag line_padding(CharSequence value) { return new CssProperty("line-padding", value); }
+    public static CssPropertyFrag line_snap(CharSequence value) { return new CssProperty("line-snap", value); }
+    public static CssPropertyFrag ruby_align(CharSequence value) { return new CssProperty("ruby-align", value); }
+    public static CssPropertyFrag ruby_merge(CharSequence value) { return new CssProperty("ruby-merge", value); }
+    public static CssPropertyFrag ruby_overhang(CharSequence value) { return new CssProperty("ruby-overhang", value); }
+    public static CssPropertyFrag ruby_position(CharSequence value) { return new CssProperty("ruby-position", value); }
+    public static CssPropertyFrag text_align_all(CharSequence value) { return new CssProperty("text-align-all", value); }
+    public static CssPropertyFrag text_autospace(CharSequence value) { return new CssProperty("text-autospace", value); }
+    public static CssPropertyFrag text_box(CharSequence value) { return new CssProperty("text-box", value); }
+    public static CssPropertyFrag text_box_edge(CharSequence value) { return new CssProperty("text-box-edge", value); }
+    public static CssPropertyFrag text_box_trim(CharSequence value) { return new CssProperty("text-box-trim", value); }
+    public static CssPropertyFrag text_combine_upright(CharSequence value) { return new CssProperty("text-combine-upright", value); }
+    public static CssPropertyFrag text_decoration_skip(CharSequence value) { return new CssProperty("text-decoration-skip", value); }
+    public static CssPropertyFrag text_decoration_skip_box(CharSequence value) { return new CssProperty("text-decoration-skip-box", value); }
+    public static CssPropertyFrag text_decoration_skip_ink(CharSequence value) { return new CssProperty("text-decoration-skip-ink", value); }
+    public static CssPropertyFrag text_decoration_skip_inset(CharSequence value) { return new CssProperty("text-decoration-skip-inset", value); }
+    public static CssPropertyFrag text_decoration_skip_self(CharSequence value) { return new CssProperty("text-decoration-skip-self", value); }
+    public static CssPropertyFrag text_decoration_skip_spaces(CharSequence value) { return new CssProperty("text-decoration-skip-spaces", value); }
+    public static CssPropertyFrag text_emphasis_position(CharSequence value) { return new CssProperty("text-emphasis-position", value); }
+    public static CssPropertyFrag text_emphasis_skip(CharSequence value) { return new CssProperty("text-emphasis-skip", value); }
+    public static CssPropertyFrag text_group_align(CharSequence value) { return new CssProperty("text-group-align", value); }
+    public static CssPropertyFrag text_justify(CharSequence value) { return new CssProperty("text-justify", value); }
+    public static CssPropertyFrag text_orientation(CharSequence value) { return new CssProperty("text-orientation", value); }
+    public static CssPropertyFrag text_spacing(CharSequence value) { return new CssProperty("text-spacing", value); }
+    public static CssPropertyFrag text_spacing_trim(CharSequence value) { return new CssProperty("text-spacing-trim", value); }
+    public static CssPropertyFrag text_underline_position(CharSequence value) { return new CssProperty("text-underline-position", value); }
+    public static CssPropertyFrag text_wrap_mode(CharSequence value) { return new CssProperty("text-wrap-mode", value); }
+    public static CssPropertyFrag text_wrap_style(CharSequence value) { return new CssProperty("text-wrap-style", value); }
+    public static CssPropertyFrag white_space_collapse(CharSequence value) { return new CssProperty("white-space-collapse", value); }
+    public static CssPropertyFrag white_space_trim(CharSequence value) { return new CssProperty("white-space-trim", value); }
+    public static CssPropertyFrag word_space_transform(CharSequence value) { return new CssProperty("word-space-transform", value); }
+    public static CssPropertyFrag wrap_after(CharSequence value) { return new CssProperty("wrap-after", value); }
+    public static CssPropertyFrag wrap_before(CharSequence value) { return new CssProperty("wrap-before", value); }
+    public static CssPropertyFrag wrap_inside(CharSequence value) { return new CssProperty("wrap-inside", value); }
+}

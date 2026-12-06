@@ -176,6 +176,11 @@ public final class CssRules implements CssRuleFrag {
     /**
      * Factory method for creating styles.
      */
+    /** The selector of a ::highlight(name) rule, for the CSS Custom Highlight API: highlight("match").____(background_color(YELLOW)). */
+    public static Selector highlight(String name) {
+        return Selector.selector("::highlight(" + name + ")");
+    }
+
     public static CssRules rules(CssRuleFrag... rules) {
         return new CssRules(rules);
     }

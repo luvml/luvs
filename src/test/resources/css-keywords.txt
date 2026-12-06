@@ -1,0 +1,90 @@
+# Keyword values a model writes as V constants (WRAP, ITALIC, SPACE_BETWEEN): property, then its keywords.
+# Taken from the value definitions of the CSS specifications for the properties people write every day.
+# Each keyword must be a constant whose text is the keyword: upper case, hyphens as underscores (space-between -> SPACE_BETWEEN).
+# light, dark, portrait, landscape are MQ constants (MQ.DARK ...), which the tutorial's import block also brings.
+all-properties: inherit initial unset revert revert-layer auto none normal
+display: block inline inline-block flex inline-flex grid inline-grid flow-root contents list-item table table-row table-cell table-column table-caption table-header-group table-footer-group table-row-group table-column-group inline-table ruby
+position: static relative absolute fixed sticky
+float: left right inline-start inline-end
+clear: both
+visibility: visible hidden collapse
+overflow: scroll clip
+box-sizing: content-box border-box
+flex-direction: row row-reverse column column-reverse
+flex-wrap: nowrap wrap wrap-reverse
+justify-content: flex-start flex-end center space-between space-around space-evenly start end stretch left right
+align-items: baseline first last self-start self-end anchor-center
+place-content: safe unsafe
+grid-auto-flow: dense
+grid-template-columns: subgrid masonry min-content max-content fit-content
+text-align: justify match-parent
+text-transform: uppercase lowercase capitalize full-width
+text-decoration-line: underline overline line-through blink
+text-decoration-style: solid double dotted dashed wavy
+text-overflow: ellipsis
+text-wrap: balance pretty stable
+white-space: pre pre-wrap pre-line break-spaces
+word-break: break-all keep-all break-word
+overflow-wrap: anywhere
+hyphens: manual
+vertical-align: top middle bottom text-top text-bottom sub super
+font-style: italic oblique
+font-weight: bold bolder lighter
+font-stretch: condensed expanded semi-condensed semi-expanded extra-condensed extra-expanded ultra-condensed ultra-expanded
+font-family: serif sans-serif monospace cursive fantasy system-ui ui-serif ui-sans-serif ui-monospace ui-rounded math emoji fangsong
+font-variant: small-caps all-small-caps petite-caps all-petite-caps unicase titling-caps
+font-variant-numeric: lining-nums oldstyle-nums proportional-nums tabular-nums diagonal-fractions stacked-fractions ordinal slashed-zero
+font-kerning: auto
+font-size: xx-small x-small small medium large x-large xx-large xxx-large smaller larger
+list-style-type: disc circle square decimal decimal-leading-zero lower-alpha upper-alpha lower-roman upper-roman lower-latin upper-latin lower-greek
+list-style-position: inside outside
+border-style: hidden solid double dotted dashed groove ridge inset outset
+border-collapse: separate
+table-layout: fixed
+caption-side: top bottom
+background-repeat: repeat repeat-x repeat-y no-repeat space round
+background-size: cover contain
+background-attachment: scroll fixed local
+background-clip: border-box padding-box content-box text
+object-fit: fill contain cover scale-down
+cursor: default pointer move text wait help progress crosshair not-allowed grab grabbing zoom-in zoom-out col-resize row-resize ew-resize ns-resize nesw-resize nwse-resize copy alias context-menu cell vertical-text no-drop all-scroll
+pointer-events: all
+user-select: text all contain
+resize: both horizontal vertical block inline
+appearance: menulist textfield button checkbox base-select
+animation-direction: alternate reverse alternate-reverse
+animation-fill-mode: forwards backwards both
+animation-iteration-count: infinite
+animation-play-state: running paused
+transition-timing-function: ease linear ease-in ease-out ease-in-out step-start step-end
+transition-behavior: allow-discrete
+will-change: scroll-position contents transform opacity
+scroll-behavior: smooth
+scroll-snap-type: mandatory proximity both
+scroll-snap-align: start end center
+scrollbar-width: thin
+scrollbar-gutter: stable both-edges
+overscroll-behavior: contain
+touch-action: manipulation pan-x pan-y pinch-zoom
+direction: ltr rtl
+writing-mode: horizontal-tb vertical-rl vertical-lr sideways-rl sideways-lr
+unicode-bidi: embed isolate bidi-override isolate-override plaintext
+mix-blend-mode: multiply screen overlay darken lighten color-dodge color-burn hard-light soft-light difference exclusion hue saturation color luminosity plus-lighter
+isolation: isolate
+image-rendering: crisp-edges pixelated smooth high-quality
+transform-style: flat preserve-3d
+transform-box: content-box border-box fill-box stroke-box view-box
+backface-visibility: visible hidden
+content: open-quote close-quote no-open-quote no-close-quote
+content-visibility: visible hidden
+contain: content size inline-size
+container-type: size inline-size
+break-inside: avoid avoid-page avoid-column
+break-before: page column always left right recto verso
+box-decoration-break: slice clone
+forced-color-adjust: preserve-parent-color
+print-color-adjust: economy exact
+text-rendering: optimizespeed optimizelegibility geometricprecision
+text-orientation: mixed upright sideways
+field-sizing: fixed content
+color: transparent currentcolor

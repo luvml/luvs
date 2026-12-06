@@ -3,13 +3,12 @@ package luvs;
 import luvs.values.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-import static luvs.CssProp.*;
 
 /**
  * Static factory for creating CSS Values (V).
  * This is the primary way to create type-safe dimensional values.
  */
-public final class V {
+public final class V extends VAliases {
 
     private V() {} // Utility class
 
@@ -138,7 +137,7 @@ public final class V {
     public static final String THIN = "thin";
 
     // Column span
-    public static final String ALL = "all";
+    // ALL ("all") is inherited from CssPropNames, the same constant CssProp has
 
     // Appearance
     public static final String MENULIST = "menulist";
@@ -178,7 +177,7 @@ public final class V {
     public static final String EXCLUSION = "exclusion";
     public static final String HUE = "hue";
     public static final String SATURATION = "saturation";
-    public static final String COLOR = "color";
+    // COLOR ("color") is inherited from CssPropNames
     public static final String LUMINOSITY = "luminosity";
     public static final String ISOLATE = "isolate";
 

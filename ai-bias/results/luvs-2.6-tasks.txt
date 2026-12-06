@@ -1,0 +1,88 @@
+== min1-tasks.txt: 44 of 50 right
+18  stack.child(ALL).adjacent(ALL).____(margin_top(rem(1)))
+      -> THROWS: java.lang.IllegalArgumentException: "all" (ALL) is a property keyword, not a selector: the universal selector * is $all, as in stack.child($all)
+27  clearfix.after().____(content(""), display(TABLE), clear(BOTH))
+      -> COMPILE: method ____ in class luvs.Selector cannot be applied to given types;  required: luvs.CssPropertyFrag[]
+29  ALL.or(ALL.before(), ALL.after()).____(box_sizing(BORDER_BOX))
+      -> COMPILE: cannot find symbol  symbol:   method before()
+30  id("app").____(min_height(vh(100)))
+      -> COMPILE: cannot find symbol  symbol:   method ____(luvs.CssPropertyFrag)
+36  content.____(width(calc(sub(percent(100), rem(2)))))
+      -> COMPILE: no suitable method found for calc(luvml.element.InlineContainerElement)  method luvs.V.calc(luvs.values.CalcExpression) is not applicable
+39  media(prefers_reduced_motion(REDUCE), ALL.____(animation(NONE), transition(NONE)))
+      -> COMPILE: cannot find symbol  symbol:   method ____(luvs.CssPropertyFrag,luvs.CssPropertyFrag)
+== min2-tasks.txt: 43 of 50 right
+18  stack.child(ANY).adjacent(ANY).____(margin_top(rem(1)))
+      -> COMPILE: cannot find symbol  symbol:   variable ANY
+27  clearfix.after().____(content(""), display(TABLE), clear(BOTH))
+      -> COMPILE: method ____ in class luvs.Selector cannot be applied to given types;  required: luvs.CssPropertyFrag[]
+29  group(ANY, ANY.before(), ANY.after()).____(box_sizing(BORDER_BOX))
+      -> COMPILE: cannot find symbol  symbol:   variable ANY
+30  id("app").____(min_height(vh(100)))
+      -> COMPILE: cannot find symbol  symbol:   method ____(luvs.CssPropertyFrag)
+32  btn.____(transition(BACKGROUND_COLOR.dur(s(0.2)).ease(EASE), TRANSFORM.dur(s(0.2)).ease(EASE)))
+      -> COMPILE: cannot find symbol  symbol:   method dur(luvs.values.CssUnit)
+39  media(prefers_reduced_motion(REDUCE), ANY.____(animation(NONE), transition(NONE)))
+      -> COMPILE: cannot find symbol  symbol:   variable ANY
+40  keyframes("spin", FROM.____(transform(rotate(deg(0)))), TO.____(transform(rotate(deg(360)))))
+      -> COMPILE: cannot find symbol  symbol:   variable FROM
+== tut1-tasks.txt: 48 of 50 right
+30  id("app").____(min_height(vh(100)))
+      -> COMPILE: cannot find symbol  symbol:   method ____(luvs.CssPropertyFrag)
+32  btn.____(transition(BACKGROUND_COLOR, s(0.2), EASE).and(TRANSFORM, s(0.2), EASE))
+      -> COMPILE: method and in interface luvs.CssPropertyFrag cannot be applied to given types;  required: luvs.CssPropertyFrag
+== tut2-tasks.txt: 50 of 50 right
+== min3-tasks.txt: 39 of 50 right
+18  stack.child(ALL).adjacent(ALL).____(margin_top(rem(1)))
+      -> THROWS: java.lang.IllegalArgumentException: "all" (ALL) is a property keyword, not a selector: the universal selector * is $all, as in stack.child($all)
+19  $root.____(primary(hex("#0d6efd")), radius(px(6)))
+      -> COMPILE: cannot find symbol  symbol:   method primary(java.lang.String)
+23  stripes.child(li).nth_child(ODD).____(background(hex("#f8f9fa")))
+      -> WRONG CSS: .stripes > li:nth-child(odd) { background: #f8f9fa; }
+24  tabs.child(a).not(active).____(opacity(0.7))
+      -> WRONG CSS: .tabs > a:not(.active) { opacity: 0.7; }
+26  button.has_attr("disabled").____(cursor(NOT_ALLOWED), opacity(0.5))
+      -> COMPILE: cannot find symbol  symbol:   method has_attr(java.lang.String)
+27  clearfix.after().____(content(""), display(TABLE), clear(BOTH))
+      -> COMPILE: method ____ in class luvs.Selector cannot be applied to given types;  required: luvs.CssPropertyFrag[]
+29  group(ALL, ALL.before(), ALL.after()).____(box_sizing(BORDER_BOX))
+      -> COMPILE: cannot find symbol  symbol:   method before()
+30  id("app").____(min_height(vh(100)))
+      -> COMPILE: cannot find symbol  symbol:   method ____(luvs.CssPropertyFrag)
+32  btn.____(transition(BACKGROUND_COLOR.with(s(0.2), EASE), TRANSFORM.with(s(0.2), EASE)))
+      -> COMPILE: cannot find symbol  symbol:   method with(luvs.values.CssUnit,luvs.values.TimingFunction)
+38  media(prefers_color_scheme(DARK), $root.____(bg(hex("#121212"))))
+      -> COMPILE: cannot find symbol  symbol:   method bg(java.lang.String)
+39  media(prefers_reduced_motion(REDUCE), ALL.____(animation(NONE), transition(NONE)))
+      -> COMPILE: cannot find symbol  symbol:   method ____(luvs.CssPropertyFrag,luvs.CssPropertyFrag)
+== min4-tasks.txt: 43 of 50 right
+18  stack.child(ALL).sibling(ALL).____(margin_top(rem(1)))
+      -> THROWS: java.lang.IllegalArgumentException: "all" (ALL) is a property keyword, not a selector: the universal selector * is $all, as in stack.child($all)
+23  stripes.descendant(li).nth_child_odd().____(background(hex("#f8f9fa")))
+      -> COMPILE: cannot find symbol  symbol:   method nth_child_odd()
+27  clearfix.after().____(content(""), display(TABLE), clear(BOTH))
+      -> COMPILE: method ____ in class luvs.Selector cannot be applied to given types;  required: luvs.CssPropertyFrag[]
+29  ALL.and(ALL.before(), ALL.after()).____(box_sizing(BORDER_BOX))
+      -> COMPILE: cannot find symbol  symbol:   method before()
+30  id("app").____(min_height(vh(100)))
+      -> COMPILE: cannot find symbol  symbol:   method ____(luvs.CssPropertyFrag)
+32  btn.____(transition(BACKGROUND_COLOR.with(s(0.2), EASE), TRANSFORM.with(s(0.2), EASE)))
+      -> COMPILE: cannot find symbol  symbol:   method with(luvs.values.CssUnit,luvs.values.TimingFunction)
+39  media(prefers_reduced_motion(REDUCE), ALL.____(animation(NONE), transition(NONE)))
+      -> COMPILE: cannot find symbol  symbol:   method ____(luvs.CssPropertyFrag,luvs.CssPropertyFrag)
+== tut3-tasks.txt: 50 of 50 right
+== tut4-tasks.txt: 50 of 50 right
+== per task (. right, C compile, W wrong css, T throws, M missing)
+18 T C . . T T . .   .stack > * + * { margin-top: 1rem; }
+19 . . . . C . . .   :root { --primary: #0d6efd; --radius: 6px; }
+23 . . . . W C . .   .stripes li:nth-child(odd) { background: #f8f9fa; }
+24 . . . . W . . .   .tabs a:not(.active) { opacity: 0.7; }
+26 . . . . C . . .   button[disabled] { cursor: not-allowed; opacity: 0.5; }
+27 C C . . C C . .   .clearfix::after { content: ""; display: table; clear: both; }
+29 C C . . C C . .   *, *::before, *::after { box-sizing: border-box; }
+30 C C C . C C . .   #app { min-height: 100vh; }
+32 . C C . C C . .   .btn { transition: background-color 0.2s ease, transform 0.2s ease; }
+36 C . . . . . . .   .content { width: calc(100% - 2rem); }
+38 . . . . C . . .   @media (prefers-color-scheme: dark) { :root { --bg: #121212; } }
+39 C C . . C C . .   @media (prefers-reduced-motion: reduce) { * { animation: none; transition: none; } }
+40 . C . . . . . .   @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }

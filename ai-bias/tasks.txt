@@ -1,0 +1,50 @@
+01: .card { padding: 16px; border-radius: 8px; background: #fff; }
+02: .headline { font-size: 1.5rem; font-weight: 600; color: #222; }
+03: .row { display: flex; gap: 8px 16px; flex-wrap: wrap; }
+04: .center { display: flex; justify-content: center; align-items: center; }
+05: .btn:hover { background-color: #0056b3; }
+06: .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+07: .muted { color: rgba(0, 0, 0, 0.6); }
+08: .num { font-variant-numeric: tabular-nums; }
+09: .lead { font-style: italic; line-height: 1.6; }
+10: .plain { text-decoration: none; }
+11: .caps { text-transform: uppercase; letter-spacing: 0.05em; }
+12: .truncate { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+13: .grow { flex: 1; }
+14: .sidebar { flex: 0 0 240px; }
+15: .overlay { position: fixed; inset: 0; z-index: 1000; }
+16: .avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+17: .box { margin: 0 auto; max-width: 960px; }
+18: .stack > * + * { margin-top: 1rem; }
+19: :root { --primary: #0d6efd; --radius: 6px; }
+20: .btn { background: var(--primary); border-radius: var(--radius); }
+21: .btn { color: var(--primary, blue); }
+22: .textbox:focus-visible { outline: 2px solid #0d6efd; outline-offset: 2px; }
+23: .stripes li:nth-child(odd) { background: #f8f9fa; }
+24: .tabs a:not(.active) { opacity: 0.7; }
+25: input[type="checkbox"] { accent-color: #0d6efd; }
+26: button[disabled] { cursor: not-allowed; opacity: 0.5; }
+27: .clearfix::after { content: ""; display: table; clear: both; }
+28: h1, h2, h3 { margin-top: 0; }
+29: *, *::before, *::after { box-sizing: border-box; }
+30: #app { min-height: 100vh; }
+31: .card { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24); }
+32: .btn { transition: background-color 0.2s ease, transform 0.2s ease; }
+33: .btn:active { transform: translateY(1px) scale(0.98); }
+34: .hero { background: linear-gradient(135deg, #667eea, #764ba2); }
+35: .headline { font-size: clamp(1.5rem, 4vw, 3rem); }
+36: .content { width: calc(100% - 2rem); }
+37: @media (max-width: 600px) { .card { padding: 8px; } }
+38: @media (prefers-color-scheme: dark) { :root { --bg: #121212; } }
+39: @media (prefers-reduced-motion: reduce) { * { animation: none; transition: none; } }
+40: @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+41: .spinner { animation: spin 1s linear infinite; }
+42: .hidden { display: none !important; }
+43: .toast { z-index: 2147483000 !important; }
+44: .textbox::placeholder { color: #999; }
+45: .tag { display: inline-flex; align-items: center; padding: 2px 8px; font-size: 12px; }
+46: .btn.active { color: #fff; }
+47: .datagrid { border-collapse: collapse; width: 100%; }
+48: .cell { vertical-align: top; text-align: left; }
+49: .scroll { overflow-y: auto; max-height: 300px; }
+50: .sticky { position: sticky; top: 0; }

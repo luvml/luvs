@@ -13,12 +13,24 @@ public final class Selector implements CharSequence,
                                         AttributeSelector,
                                         PseudoClassMixin,
                                         NegatedPseudoClassMixin,
-                                        PseudoElementMixin {
+                                        PseudoElementMixin,
+                                        SnakePseudoMixin,
+                                        TagPseudoMixin {
 
     private final CharSequence[] parts;
 
     private Selector(CharSequence... parts) {
         this.parts = luvx.NameOnlyCharSeq.requireText(parts, "selector(...)");
+        for (var p : parts)
+            if (p instanceof String s && s.trim().equalsIgnoreCase("all"))
+                throw new IllegalArgumentException("\"all\" (ALL) is a property keyword, not a selector: the universal selector * is $all, as in stack.child($all)");
+    }
+
+    /** The selector text of one part: a CssClass is .name, a tag its name, a Selector its whole text. */
+    static String textOf(CharSequence part) {
+        if (part instanceof CssClass c) return c.getSelector();
+        if (part instanceof luvx.DelegatedCharSeq d) return d.delegatedCharSeqVal();
+        return part.toString();
     }
 
     /**
@@ -35,6 +47,11 @@ public final class Selector implements CharSequence,
      * Usage: selector(grouping(table.descendant(th), table.descendant(td))).____(...)
      *        → "table th, table td { ... }"
      */
+    /** The same as {@link #grouping(CharSequence...)}: group(h1, h2, h3) is h1, h2, h3. */
+    public static Selector group(CharSequence... selectors) {
+        return grouping(selectors);
+    }
+
     public static Selector grouping(CharSequence... selectors) {
         luvx.NameOnlyCharSeq.requireText(selectors, "grouping(...)");
         StringBuilder sb = new StringBuilder();

@@ -1,0 +1,81 @@
+package luvs;
+
+/** Part of {@link P}, which inherits these: the CSS properties of CSS 2.1, Generated Content, Basic User Interface, Masking, Color Adjustment, Filter Effects, Lists and Counters, Color HDR, Generated Content for Paged Media, Image Animation, Images, Paged Media, Speech, Spatial Navigation on the W3C list (all-properties.en.json, REC/CR/CRD/WD). Use them as P's: import static luvs.P.*. */
+public abstract class PMediaAndUi {
+    PMediaAndUi() {}
+
+    public static CssPropertyFrag azimuth(CharSequence value) { return new CssProperty("azimuth", value); }
+    public static CssPropertyFrag bookmark_label(CharSequence value) { return new CssProperty("bookmark-label", value); }
+    public static CssPropertyFrag bookmark_level(CharSequence value) { return new CssProperty("bookmark-level", value); }
+    public static CssPropertyFrag bookmark_state(CharSequence value) { return new CssProperty("bookmark-state", value); }
+    public static CssPropertyFrag caret(CharSequence value) { return new CssProperty("caret", value); }
+    public static CssPropertyFrag caret_animation(CharSequence value) { return new CssProperty("caret-animation", value); }
+    public static CssPropertyFrag caret_shape(CharSequence value) { return new CssProperty("caret-shape", value); }
+    public static CssPropertyFrag clip_rule(CharSequence value) { return new CssProperty("clip-rule", value); }
+    public static CssPropertyFrag color_adjust(CharSequence value) { return new CssProperty("color-adjust", value); }
+    public static CssPropertyFrag color_interpolation_filters(CharSequence value) { return new CssProperty("color-interpolation-filters", value); }
+    public static CssPropertyFrag counter_set(CharSequence value) { return new CssProperty("counter-set", value); }
+    public static CssPropertyFrag cue(CharSequence value) { return new CssProperty("cue", value); }
+    public static CssPropertyFrag cue_after(CharSequence value) { return new CssProperty("cue-after", value); }
+    public static CssPropertyFrag cue_before(CharSequence value) { return new CssProperty("cue-before", value); }
+    public static CssPropertyFrag dynamic_range_limit(CharSequence value) { return new CssProperty("dynamic-range-limit", value); }
+    public static CssPropertyFrag elevation(CharSequence value) { return new CssProperty("elevation", value); }
+    public static CssPropertyFrag field_sizing(CharSequence value) { return new CssProperty("field-sizing", value); }
+    public static CssPropertyFrag flood_color(CharSequence value) { return new CssProperty("flood-color", value); }
+    public static CssPropertyFrag flood_opacity(CharSequence value) { return new CssProperty("flood-opacity", value); }
+    public static CssPropertyFrag footnote_display(CharSequence value) { return new CssProperty("footnote-display", value); }
+    public static CssPropertyFrag footnote_policy(CharSequence value) { return new CssProperty("footnote-policy", value); }
+    public static CssPropertyFrag image_animation(CharSequence value) { return new CssProperty("image-animation", value); }
+    public static CssPropertyFrag image_orientation(CharSequence value) { return new CssProperty("image-orientation", value); }
+    public static CssPropertyFrag image_resolution(CharSequence value) { return new CssProperty("image-resolution", value); }
+    public static CssPropertyFrag interactivity(CharSequence value) { return new CssProperty("interactivity", value); }
+    public static CssPropertyFrag interest_delay(CharSequence value) { return new CssProperty("interest-delay", value); }
+    public static CssPropertyFrag interest_delay_end(CharSequence value) { return new CssProperty("interest-delay-end", value); }
+    public static CssPropertyFrag interest_delay_start(CharSequence value) { return new CssProperty("interest-delay-start", value); }
+    public static CssPropertyFrag lighting_color(CharSequence value) { return new CssProperty("lighting-color", value); }
+    public static CssPropertyFrag marker_side(CharSequence value) { return new CssProperty("marker-side", value); }
+    public static CssPropertyFrag mask_border(CharSequence value) { return new CssProperty("mask-border", value); }
+    public static CssPropertyFrag mask_border_mode(CharSequence value) { return new CssProperty("mask-border-mode", value); }
+    public static CssPropertyFrag mask_border_outset(CharSequence value) { return new CssProperty("mask-border-outset", value); }
+    public static CssPropertyFrag mask_border_repeat(CharSequence value) { return new CssProperty("mask-border-repeat", value); }
+    public static CssPropertyFrag mask_border_slice(CharSequence value) { return new CssProperty("mask-border-slice", value); }
+    public static CssPropertyFrag mask_border_source(CharSequence value) { return new CssProperty("mask-border-source", value); }
+    public static CssPropertyFrag mask_border_width(CharSequence value) { return new CssProperty("mask-border-width", value); }
+    public static CssPropertyFrag mask_type(CharSequence value) { return new CssProperty("mask-type", value); }
+    public static CssPropertyFrag nav_down(CharSequence value) { return new CssProperty("nav-down", value); }
+    public static CssPropertyFrag nav_left(CharSequence value) { return new CssProperty("nav-left", value); }
+    public static CssPropertyFrag nav_right(CharSequence value) { return new CssProperty("nav-right", value); }
+    public static CssPropertyFrag nav_up(CharSequence value) { return new CssProperty("nav-up", value); }
+    public static CssPropertyFrag page(CharSequence value) { return new CssProperty("page", value); }
+    public static CssPropertyFrag pause(CharSequence value) { return new CssProperty("pause", value); }
+    public static CssPropertyFrag pause_after(CharSequence value) { return new CssProperty("pause-after", value); }
+    public static CssPropertyFrag pause_before(CharSequence value) { return new CssProperty("pause-before", value); }
+    public static CssPropertyFrag pitch(CharSequence value) { return new CssProperty("pitch", value); }
+    public static CssPropertyFrag pitch_range(CharSequence value) { return new CssProperty("pitch-range", value); }
+    public static CssPropertyFrag play_during(CharSequence value) { return new CssProperty("play-during", value); }
+    public static CssPropertyFrag rest(CharSequence value) { return new CssProperty("rest", value); }
+    public static CssPropertyFrag rest_after(CharSequence value) { return new CssProperty("rest-after", value); }
+    public static CssPropertyFrag rest_before(CharSequence value) { return new CssProperty("rest-before", value); }
+    public static CssPropertyFrag richness(CharSequence value) { return new CssProperty("richness", value); }
+    public static CssPropertyFrag running(CharSequence value) { return new CssProperty("running", value); }
+    public static CssPropertyFrag spatial_navigation_action(CharSequence value) { return new CssProperty("spatial-navigation-action", value); }
+    public static CssPropertyFrag spatial_navigation_contain(CharSequence value) { return new CssProperty("spatial-navigation-contain", value); }
+    public static CssPropertyFrag spatial_navigation_function(CharSequence value) { return new CssProperty("spatial-navigation-function", value); }
+    public static CssPropertyFrag speak(CharSequence value) { return new CssProperty("speak", value); }
+    public static CssPropertyFrag speak_as(CharSequence value) { return new CssProperty("speak-as", value); }
+    public static CssPropertyFrag speak_header(CharSequence value) { return new CssProperty("speak-header", value); }
+    public static CssPropertyFrag speak_numeral(CharSequence value) { return new CssProperty("speak-numeral", value); }
+    public static CssPropertyFrag speak_punctuation(CharSequence value) { return new CssProperty("speak-punctuation", value); }
+    public static CssPropertyFrag speech_rate(CharSequence value) { return new CssProperty("speech-rate", value); }
+    public static CssPropertyFrag stress(CharSequence value) { return new CssProperty("stress", value); }
+    public static CssPropertyFrag string_set(CharSequence value) { return new CssProperty("string-set", value); }
+    public static CssPropertyFrag voice_balance(CharSequence value) { return new CssProperty("voice-balance", value); }
+    public static CssPropertyFrag voice_duration(CharSequence value) { return new CssProperty("voice-duration", value); }
+    public static CssPropertyFrag voice_family(CharSequence value) { return new CssProperty("voice-family", value); }
+    public static CssPropertyFrag voice_pitch(CharSequence value) { return new CssProperty("voice-pitch", value); }
+    public static CssPropertyFrag voice_range(CharSequence value) { return new CssProperty("voice-range", value); }
+    public static CssPropertyFrag voice_rate(CharSequence value) { return new CssProperty("voice-rate", value); }
+    public static CssPropertyFrag voice_stress(CharSequence value) { return new CssProperty("voice-stress", value); }
+    public static CssPropertyFrag voice_volume(CharSequence value) { return new CssProperty("voice-volume", value); }
+    public static CssPropertyFrag volume(CharSequence value) { return new CssProperty("volume", value); }
+}

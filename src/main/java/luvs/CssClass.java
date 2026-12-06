@@ -12,7 +12,8 @@ public interface CssClass extends NamedEnumCharSeq,
                                    PseudoClassMixin,
                                    NegatedPseudoClassMixin,
                                    PseudoElementMixin,
-                                   CombinatorMixin {
+                                   CombinatorMixin,
+                                   SnakePseudoMixin {
 
     /**
      * Returns CSS class name (enum name).

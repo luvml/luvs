@@ -30,11 +30,11 @@ public interface CssVariable extends NamedEnumCharSeq {
     }
 
     /**
-     * For use in class_() attribute (returns plain name).
+     * Used as a value, the variable is its reference: color(primary_color) is color: var(--primary-color), the same as ref().
      */
     @Override
     default String delegatedCharSeqVal() {
-        return ((Enum<?>) this).name();
+        return ref();
     }
 
     /**
@@ -44,6 +44,11 @@ public interface CssVariable extends NamedEnumCharSeq {
      */
     default CssPropertyFrag def(CharSequence value) {
         return new CssProperty(getVarName(), value);
+    }
+
+    /** The same as {@link #def(CharSequence)}: primary_color.set("#007bff") is --primary-color: #007bff. */
+    default CssPropertyFrag set(CharSequence value) {
+        return def(value);
     }
 
     /**
@@ -61,6 +66,6 @@ public interface CssVariable extends NamedEnumCharSeq {
      * Produces: color: var(--primary-color, #000);
      */
     default String ref(CharSequence fallback) {
-        return "var(" + getVarName() + ", " + fallback + ")";
+        return "var(" + getVarName() + ", " + CssText.str(fallback) + ")";
     }
 }

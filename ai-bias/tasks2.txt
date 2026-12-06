@@ -1,0 +1,30 @@
+01: .panel { border: 1px solid #ddd; border-radius: 4px; }
+02: .navbar { display: flex; justify-content: space-between; align-items: center; }
+03: .chip { white-space: nowrap; user-select: none; }
+04: .thumb { aspect-ratio: 16 / 9; width: 100%; }
+05: .col { flex-direction: column; flex-wrap: nowrap; }
+06: .badge { font-weight: 500; font-size: 0.75rem; }
+07: .glass { backdrop-filter: blur(8px); background: rgba(255, 255, 255, 0.7); }
+08: .icon { pointer-events: none; flex-shrink: 0; }
+09: .heading { text-wrap: balance; text-align: center; }
+10: .wide { grid-column: span 2; }
+11: .layout { display: grid; grid-template-columns: 200px 1fr; place-items: center; }
+12: .card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); }
+13: .field:focus-within { border-color: #0d6efd; }
+14: .bare { list-style: none; padding: 0; margin: 0; }
+15: ul li:last-child { border-bottom: none; }
+16: a[href^="http"] { text-decoration: underline; }
+17: .btn-primary { background-color: #0d6efd; color: #fff; }
+18: :root { --gap: 12px; }
+19: .stack { gap: var(--gap); }
+20: @media (min-width: 768px) and (max-width: 1024px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+21: @keyframes fade-in { 0% { opacity: 0; } 100% { opacity: 1; } }
+22: .modal { animation: fade-in 0.3s ease-out forwards; }
+23: ::highlight(match) { background-color: yellow; }
+24: .note { font-style: italic; color: gray; }
+25: .mono { font-family: monospace; font-size: 0.9em; }
+26: .divider { border-top: 1px dashed #ccc; margin: 16px 0; }
+27: .fit { object-fit: contain; }
+28: .wrap { word-break: break-word; overflow-wrap: anywhere; }
+29: .dim { filter: grayscale(1) brightness(0.8); }
+30: .btn { cursor: pointer; transition: all 0.15s ease-in-out; }

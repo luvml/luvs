@@ -1,0 +1,518 @@
+== min1-tasks.txt: 14 of 50 right
+02  headline.____(font_size(rem(1.5)), font_weight(600), color(hex("#222")))
+      -> COMPILE: cannot find symbol  symbol:   method hex(java.lang.String)
+03  row.____(display(FLEX), gap(px(8), px(16)), flex_wrap(WRAP))
+      -> COMPILE: method gap in class luvs.P cannot be applied to given types;  required: java.lang.CharSequence
+05  btn.hover().____(background_color(hex("#0056b3")))
+      -> COMPILE: cannot find symbol  symbol:   method hex(java.lang.String)
+06  grid.____(display(GRID), grid_template_columns(repeat(3, fr(1))), gap(rem(1)))
+      -> COMPILE: cannot find symbol  symbol:   method repeat(int,luvs.values.GridUnit)
+08  num.____(font_variant_numeric(TABULAR_NUMS))
+      -> COMPILE: cannot find symbol  symbol:   variable TABULAR_NUMS
+09  lead.____(font_style(ITALIC), line_height(1.6))
+      -> COMPILE: cannot find symbol  symbol:   variable ITALIC
+12  truncate.____(overflow(HIDDEN), white_space(NOWRAP), text_overflow(ELLIPSIS))
+      -> COMPILE: cannot find symbol  symbol:   variable NOWRAP
+13  grow.____(flex(1))
+      -> COMPILE: no suitable method found for flex(int)  method luvs.P.flex(java.lang.CharSequence) is not applicable
+14  sidebar.____(flex(0, 0, px(240)))
+      -> COMPILE: no suitable method found for flex(int,int,luvs.values.CssUnit)  method luvs.P.flex(java.lang.CharSequence) is not applicable
+15  overlay.____(position(FIXED), inset(0), z_index(1000))
+      -> COMPILE: method inset in class luvs.P cannot be applied to given types;  required: java.lang.CharSequence[]
+16  avatar.____(width(px(48)), height(px(48)), border_radius(percent(50)), object_fit(COVER))
+      -> COMPILE: cannot find symbol  symbol:   variable COVER
+17  box.____(margin(0, AUTO), max_width(px(960)))
+      -> COMPILE: method margin in class luvs.P cannot be applied to given types;  required: java.lang.CharSequence[]
+18  stack.child(ALL).adjacent(ALL).____(margin_top(rem(1)))
+      -> COMPILE: reference to ALL is ambiguous  both variable ALL in luvs.CssProp and variable ALL in luvs.V match
+19  $root.____(primary.set(hex("#0d6efd")), radius.set(px(6)))
+      -> COMPILE: cannot find symbol  symbol:   method hex(java.lang.String)
+20  btn.____(background(var(primary)), border_radius(var(radius)))
+      -> COMPILE: no suitable method found for var(graded.Theme)  method luvs.V.var(java.lang.String) is not applicable
+21  btn.____(color(var(primary, BLUE)))
+      -> COMPILE: no suitable method found for var(graded.Theme,luvs.values.Color)  method luvs.V.var(java.lang.String,java.lang.CharSequence) is not applicable
+22  textbox.focus_visible().____(outline(px(2), SOLID, hex("#0d6efd")), outline_offset(px(2)))
+      -> COMPILE: cannot find symbol  symbol:   method focus_visible()
+23  stripes.descendant(li.nth_child(ODD)).____(background(hex("#f8f9fa")))
+      -> COMPILE: cannot find symbol  symbol:   variable ODD
+25  input.attr("type", "checkbox").____(accent_color(hex("#0d6efd")))
+      -> COMPILE: cannot find symbol  symbol:   method attr(java.lang.String,java.lang.String)
+26  button.attr("disabled").____(cursor(NOT_ALLOWED), opacity(0.5))
+      -> COMPILE: cannot find symbol  symbol:   method attr(java.lang.String)
+27  clearfix.after().____(content(""), display(TABLE), clear(BOTH))
+      -> COMPILE: cannot find symbol  symbol:   variable TABLE
+28  h1.or(h2).or(h3).____(margin_top(px(0)))
+      -> COMPILE: cannot find symbol  symbol:   method or(luvs.HtmlTag)
+29  ALL.or(ALL.before(), ALL.after()).____(box_sizing(BORDER_BOX))
+      -> COMPILE: reference to ALL is ambiguous  both variable ALL in luvs.CssProp and variable ALL in luvs.V match
+30  id("app").____(min_height(vh(100)))
+      -> COMPILE: cannot find symbol  symbol:   method ____(luvs.CssPropertyFrag)
+31  card.____(box_shadow(shadow(0, px(1), px(3), rgba(0, 0, 0, 0.12)), shadow(0, px(1), px(2), rgba(0, 0, 0, 0.24))))
+      -> COMPILE: cannot find symbol  symbol:   method shadow(int,luvs.values.CssUnit,luvs.values.CssUnit,java.lang.String)
+32  btn.____(transition(BACKGROUND_COLOR, s(0.2), EASE, TRANSFORM, s(0.2), EASE))
+      -> WRONG CSS: .btn { transition: background-color 0.2s, ease transform, 0.2s ease; }
+33  btn.active().____(transform(translateY(px(1)), scale(0.98)))
+      -> COMPILE: method transform in class luvs.P cannot be applied to given types;  required: java.lang.CharSequence
+34  hero.____(background(linear_gradient(deg(135), hex("#667eea"), hex("#764ba2"))))
+      -> COMPILE: cannot find symbol  symbol:   method hex(java.lang.String)
+36  content.____(width(calc(sub(percent(100), rem(2)))))
+      -> COMPILE: incompatible types: luvml.element.InlineContainerElement cannot be converted to java.lang.String
+37  media(max_width(px(600)), card.____(padding(px(8))))
+      -> COMPILE: incompatible types: luvs.CssPropertyFrag cannot be converted to luvs.MediaCondition
+38  media(prefers_color_scheme(DARK), $root.____(bg.set(hex("#121212"))))
+      -> COMPILE: cannot find symbol  symbol:   method prefers_color_scheme(java.lang.String)
+39  media(prefers_reduced_motion(REDUCE), ALL.____(animation(NONE), transition(NONE)))
+      -> COMPILE: cannot find symbol  symbol:   variable REDUCE
+41  spinner.____(animation(spin, s(1), LINEAR, INFINITE))
+      -> COMPILE: cannot find symbol  symbol:   variable INFINITE
+42  hidden.____(display(NONE).important())
+      -> COMPILE: cannot find symbol  symbol:   method important()
+43  toast.____(z_index(2147483000).important())
+      -> COMPILE: cannot find symbol  symbol:   method important()
+44  textbox.placeholder().____(color(hex("#999")))
+      -> COMPILE: cannot find symbol  symbol:   method hex(java.lang.String)
+== min2-tasks.txt: 10 of 50 right
+01  card.____(padding(px(16)), border_radius(px(8)), background(hex("#fff")))
+      -> COMPILE: cannot find symbol  symbol:   method hex(java.lang.String)
+02  headline.____(font_size(rem(1.5)), font_weight(600), color(hex("#222")))
+      -> COMPILE: cannot find symbol  symbol:   method hex(java.lang.String)
+03  row.____(display(FLEX), gap(px(8), px(16)), flex_wrap(WRAP))
+      -> COMPILE: method gap in class luvs.P cannot be applied to given types;  required: java.lang.CharSequence
+05  btn.hover().____(background_color(hex("#0056b3")))
+      -> COMPILE: cannot find symbol  symbol:   method hex(java.lang.String)
+06  grid.____(display(GRID), grid_template_columns(repeat(3, fr(1))), gap(rem(1)))
+      -> COMPILE: cannot find symbol  symbol:   method repeat(int,luvs.values.GridUnit)
+08  num.____(font_variant_numeric(TABULAR_NUMS))
+      -> COMPILE: cannot find symbol  symbol:   variable TABULAR_NUMS
+09  lead.____(font_style(ITALIC), line_height(1.6))
+      -> COMPILE: cannot find symbol  symbol:   variable ITALIC
+12  truncate.____(overflow(HIDDEN), white_space(NOWRAP), text_overflow(ELLIPSIS))
+      -> COMPILE: cannot find symbol  symbol:   variable NOWRAP
+13  grow.____(flex(1))
+      -> COMPILE: no suitable method found for flex(int)  method luvs.P.flex(java.lang.CharSequence) is not applicable
+14  sidebar.____(flex(0, 0, px(240)))
+      -> COMPILE: no suitable method found for flex(int,int,luvs.values.CssUnit)  method luvs.P.flex(java.lang.CharSequence) is not applicable
+15  overlay.____(position(FIXED), inset(0), z_index(1000))
+      -> COMPILE: method inset in class luvs.P cannot be applied to given types;  required: java.lang.CharSequence[]
+16  avatar.____(width(px(48)), height(px(48)), border_radius(percent(50)), object_fit(COVER))
+      -> COMPILE: cannot find symbol  symbol:   variable COVER
+17  box.____(margin(0, AUTO), max_width(px(960)))
+      -> COMPILE: method margin in class luvs.P cannot be applied to given types;  required: java.lang.CharSequence[]
+18  stack.child(ANY).adjacent(ANY).____(margin_top(rem(1)))
+      -> COMPILE: cannot find symbol  symbol:   variable ANY
+19  $root.____(primary.set(hex("#0d6efd")), radius.set(px(6)))
+      -> COMPILE: cannot find symbol  symbol:   method hex(java.lang.String)
+20  btn.____(background(var(primary)), border_radius(var(radius)))
+      -> COMPILE: no suitable method found for var(graded.Theme)  method luvs.V.var(java.lang.String) is not applicable
+21  btn.____(color(var(primary, BLUE)))
+      -> COMPILE: no suitable method found for var(graded.Theme,luvs.values.Color)  method luvs.V.var(java.lang.String,java.lang.CharSequence) is not applicable
+22  textbox.focus_visible().____(outline(px(2), SOLID, hex("#0d6efd")), outline_offset(px(2)))
+      -> COMPILE: cannot find symbol  symbol:   method focus_visible()
+23  stripes.descendant(li.nth_child(ODD)).____(background(hex("#f8f9fa")))
+      -> COMPILE: cannot find symbol  symbol:   variable ODD
+25  input.attr("type", "checkbox").____(accent_color(hex("#0d6efd")))
+      -> COMPILE: cannot find symbol  symbol:   method attr(java.lang.String,java.lang.String)
+26  button.attr("disabled").____(cursor(NOT_ALLOWED), opacity(0.5))
+      -> COMPILE: cannot find symbol  symbol:   method attr(java.lang.String)
+27  clearfix.after().____(content(""), display(TABLE), clear(BOTH))
+      -> COMPILE: cannot find symbol  symbol:   variable TABLE
+28  group(h1, h2, h3).____(margin_top(0))
+      -> COMPILE: cannot find symbol  symbol:   method group(luvs.HtmlTag,luvs.HtmlTag,luvs.HtmlTag)
+29  group(ANY, ANY.before(), ANY.after()).____(box_sizing(BORDER_BOX))
+      -> COMPILE: cannot find symbol  symbol:   variable ANY
+30  id("app").____(min_height(vh(100)))
+      -> COMPILE: cannot find symbol  symbol:   method ____(luvs.CssPropertyFrag)
+31  card.____(box_shadow(shadow(0, px(1), px(3), rgba(0, 0, 0, 0.12)), shadow(0, px(1), px(2), rgba(0, 0, 0, 0.24))))
+      -> COMPILE: cannot find symbol  symbol:   method shadow(int,luvs.values.CssUnit,luvs.values.CssUnit,java.lang.String)
+32  btn.____(transition(BACKGROUND_COLOR.dur(s(0.2)).ease(EASE), TRANSFORM.dur(s(0.2)).ease(EASE)))
+      -> COMPILE: cannot find symbol  symbol:   method dur(luvs.values.CssUnit)
+33  btn.active().____(transform(translate_y(px(1)), scale(0.98)))
+      -> COMPILE: cannot find symbol  symbol:   method translate_y(luvs.values.CssUnit)
+34  hero.____(background(linear_gradient(deg(135), hex("#667eea"), hex("#764ba2"))))
+      -> COMPILE: cannot find symbol  symbol:   method hex(java.lang.String)
+36  content.____(width(calc(percent(100).minus(rem(2)))))
+      -> COMPILE: incompatible types: luvs.values.CalcExpression cannot be converted to java.lang.String
+37  media(max_width(px(600)), card.____(padding(px(8))))
+      -> COMPILE: incompatible types: luvs.CssPropertyFrag cannot be converted to luvs.MediaCondition
+38  media(prefers_color_scheme(DARK), $root.____(bg.set(hex("#121212"))))
+      -> COMPILE: cannot find symbol  symbol:   method prefers_color_scheme(java.lang.String)
+39  media(prefers_reduced_motion(REDUCE), ANY.____(animation(NONE), transition(NONE)))
+      -> COMPILE: cannot find symbol  symbol:   variable REDUCE
+40  keyframes("spin", FROM.____(transform(rotate(deg(0)))), TO.____(transform(rotate(deg(360)))))
+      -> COMPILE: cannot find symbol  symbol:   variable FROM
+41  spinner.____(animation(spin, s(1), LINEAR, INFINITE))
+      -> COMPILE: cannot find symbol  symbol:   variable INFINITE
+42  hidden.____(display(NONE).important())
+      -> COMPILE: cannot find symbol  symbol:   method important()
+43  toast.____(z_index(2147483000).important())
+      -> COMPILE: cannot find symbol  symbol:   method important()
+44  textbox.placeholder().____(color(hex("#999")))
+      -> COMPILE: cannot find symbol  symbol:   method hex(java.lang.String)
+46  btn.and(active).____(color(hex("#fff")))
+      -> COMPILE: cannot find symbol  symbol:   method hex(java.lang.String)
+50  sticky.____(position(STICKY), top(0))
+      -> COMPILE: incompatible types: int cannot be converted to java.lang.CharSequence
+== tut1-tasks.txt: 36 of 50 right
+03  row.____(display(FLEX), gap(px(8), px(16)), flex_wrap(WRAP))
+      -> COMPILE: method gap in class luvs.P cannot be applied to given types;  required: java.lang.CharSequence
+06  grid.____(display(GRID), grid_template_columns(grid_repeat(3, fr(1))), gap(rem(1)))
+      -> COMPILE: incompatible types: int cannot be converted to java.lang.CharSequence
+08  num.____(font_variant_numeric("tabular-nums"))
+      -> COMPILE: cannot find symbol  symbol:   method font_variant_numeric(java.lang.String)
+09  lead.____(font_style(ITALIC), line_height(1.6))
+      -> COMPILE: cannot find symbol  symbol:   variable ITALIC
+12  truncate.____(overflow(OV_HIDDEN), white_space(NOWRAP), text_overflow(ELLIPSIS))
+      -> COMPILE: cannot find symbol  symbol:   variable OV_HIDDEN
+13  grow.____(flex(1))
+      -> COMPILE: no suitable method found for flex(int)  method luvs.P.flex(java.lang.CharSequence) is not applicable
+14  sidebar.____(flex(ZERO, ZERO, px(240)))
+      -> COMPILE: no suitable method found for flex(java.lang.String,java.lang.String,luvs.values.CssUnit)  method luvs.P.flex(java.lang.CharSequence) is not applicable
+22  textbox.focusVisible().____(outline(px(2), SOLID, "#0d6efd"), outline_offset(px(2)))
+      -> COMPILE: cannot find symbol  symbol:   method focusVisible()
+27  clearfix.after().____(content_("\"\""), display(TABLE), clear(BOTH))
+      -> COMPILE: cannot find symbol  symbol:   variable TABLE
+30  id("app").____(min_height(vh(100)))
+      -> COMPILE: cannot find symbol  symbol:   method ____(luvs.CssPropertyFrag)
+31  card.____(box_shadow(shadow(ZERO, px(1), px(3), rgba(0, 0, 0, 0.12)), shadow(ZERO, px(1), px(2), rgba(0, 0, 0, 0.24))))
+      -> COMPILE: cannot find symbol  symbol:   method shadow(java.lang.String,luvs.values.CssUnit,luvs.values.CssUnit,java.lang.String)
+32  btn.____(transition(BACKGROUND_COLOR, s(0.2), EASE).and(TRANSFORM, s(0.2), EASE))
+      -> COMPILE: cannot find symbol  symbol:   method and(java.lang.String,luvs.values.CssUnit,luvs.values.TimingFunction)
+41  spinner.____(animation(spin, s(1), LINEAR, INFINITE))
+      -> COMPILE: cannot find symbol  symbol:   variable INFINITE
+43  toast.____(z_index(important(2147483000)))
+      -> COMPILE: incompatible types: int cannot be converted to java.lang.CharSequence
+== tut2-tasks.txt: 36 of 50 right
+02  headline.____(font_size(rem(1.5)), font_weight(600), color("#222"))
+      -> WRONG CSS: .headline { font-size: 1.5rem; font-weight: 6; color: #222; }
+03  row.____(display(FLEX), gap(px(8), px(16)), flex_wrap(WRAP))
+      -> COMPILE: method gap in class luvs.P cannot be applied to given types;  required: java.lang.CharSequence
+06  grid.____(display(GRID), grid_template_columns(grid_repeat(3, fr(1))), gap(rem(1)))
+      -> COMPILE: incompatible types: int cannot be converted to java.lang.CharSequence
+08  num.____(font_variant_numeric(TABULAR_NUMS))
+      -> COMPILE: cannot find symbol  symbol:   variable TABULAR_NUMS
+09  lead.____(font_style(ITALIC), line_height(1.6))
+      -> COMPILE: cannot find symbol  symbol:   variable ITALIC
+12  truncate.____(overflow(HIDDEN), white_space(NOWRAP), text_overflow(ELLIPSIS))
+      -> COMPILE: cannot find symbol  symbol:   variable NOWRAP
+13  grow.____(flex(1))
+      -> COMPILE: no suitable method found for flex(int)  method luvs.P.flex(java.lang.CharSequence) is not applicable
+14  sidebar.____(flex(ZERO, ZERO, px(240)))
+      -> COMPILE: no suitable method found for flex(java.lang.String,java.lang.String,luvs.values.CssUnit)  method luvs.P.flex(java.lang.CharSequence) is not applicable
+22  textbox.focusVisible().____(outline(px(2), SOLID, "#0d6efd"), outline_offset(px(2)))
+      -> COMPILE: cannot find symbol  symbol:   method focusVisible()
+27  clearfix.after().____(content_("\"\""), display(TABLE), clear(BOTH))
+      -> COMPILE: cannot find symbol  symbol:   variable TABLE
+31  card.____(box_shadow(shadow(ZERO, px(1), px(3), rgba(0, 0, 0, 0.12)), shadow(ZERO, px(1), px(2), rgba(0, 0, 0, 0.24))))
+      -> COMPILE: cannot find symbol  symbol:   method shadow(java.lang.String,luvs.values.CssUnit,luvs.values.CssUnit,java.lang.String)
+32  btn.____(transition(BACKGROUND_COLOR, s(0.2), EASE, TRANSFORM, s(0.2), EASE))
+      -> WRONG CSS: .btn { transition: background-color 0.2s, ease transform, 0.2s ease; }
+41  spinner.____(animation(spin, s(1), LINEAR, INFINITE))
+      -> COMPILE: cannot find symbol  symbol:   variable INFINITE
+43  toast.____(z_index(important(2147483000)))
+      -> COMPILE: incompatible types: int cannot be converted to java.lang.CharSequence
+== min3-tasks.txt: 12 of 50 right
+01  card.____(padding(px(16)), border_radius(px(8)), background(hex("#fff")))
+      -> COMPILE: cannot find symbol  symbol:   method hex(java.lang.String)
+02  headline.____(font_size(rem(1.5)), font_weight(600), color(hex("#222")))
+      -> COMPILE: cannot find symbol  symbol:   method hex(java.lang.String)
+03  row.____(display(FLEX), gap(px(8), px(16)), flex_wrap(WRAP))
+      -> COMPILE: method gap in class luvs.P cannot be applied to given types;  required: java.lang.CharSequence
+05  btn.hover().____(background_color(hex("#0056b3")))
+      -> COMPILE: cannot find symbol  symbol:   method hex(java.lang.String)
+06  grid.____(display(GRID), grid_template_columns(repeat(3, fr(1))), gap(rem(1)))
+      -> COMPILE: cannot find symbol  symbol:   method repeat(int,luvs.values.GridUnit)
+08  num.____(font_variant_numeric(TABULAR_NUMS))
+      -> COMPILE: cannot find symbol  symbol:   variable TABULAR_NUMS
+09  lead.____(font_style(ITALIC), line_height(1.6))
+      -> COMPILE: cannot find symbol  symbol:   variable ITALIC
+12  truncate.____(overflow(HIDDEN), white_space(NOWRAP), text_overflow(ELLIPSIS))
+      -> COMPILE: cannot find symbol  symbol:   variable NOWRAP
+13  grow.____(flex(1))
+      -> COMPILE: no suitable method found for flex(int)  method luvs.P.flex(java.lang.CharSequence) is not applicable
+14  sidebar.____(flex(0, 0, px(240)))
+      -> COMPILE: no suitable method found for flex(int,int,luvs.values.CssUnit)  method luvs.P.flex(java.lang.CharSequence) is not applicable
+15  overlay.____(position(FIXED), inset(0), z_index(1000))
+      -> COMPILE: method inset in class luvs.P cannot be applied to given types;  required: java.lang.CharSequence[]
+16  avatar.____(width(px(48)), height(px(48)), border_radius(percent(50)), object_fit(COVER))
+      -> COMPILE: cannot find symbol  symbol:   variable COVER
+18  stack.child(ALL).adjacent(ALL).____(margin_top(rem(1)))
+      -> COMPILE: reference to ALL is ambiguous  both variable ALL in luvs.CssProp and variable ALL in luvs.V match
+19  $root.____(primary(hex("#0d6efd")), radius(px(6)))
+      -> COMPILE: cannot find symbol  symbol:   method hex(java.lang.String)
+20  btn.____(background(var(primary)), border_radius(var(radius)))
+      -> COMPILE: no suitable method found for var(graded.Theme)  method luvs.V.var(java.lang.String) is not applicable
+21  btn.____(color(var(primary, BLUE)))
+      -> COMPILE: no suitable method found for var(graded.Theme,luvs.values.Color)  method luvs.V.var(java.lang.String,java.lang.CharSequence) is not applicable
+22  textbox.focus_visible().____(outline(px(2), SOLID, hex("#0d6efd")), outline_offset(px(2)))
+      -> COMPILE: cannot find symbol  symbol:   method focus_visible()
+23  stripes.child(li).nth_child(ODD).____(background(hex("#f8f9fa")))
+      -> COMPILE: cannot find symbol  symbol:   variable ODD
+24  tabs.child(a).not(active).____(opacity(0.7))
+      -> WRONG CSS: .tabs > a:not(.active) { opacity: 0.7; }
+25  input.attr("type", "checkbox").____(accent_color(hex("#0d6efd")))
+      -> COMPILE: cannot find symbol  symbol:   method attr(java.lang.String,java.lang.String)
+26  button.has_attr("disabled").____(cursor(NOT_ALLOWED), opacity(0.5))
+      -> COMPILE: cannot find symbol  symbol:   method has_attr(java.lang.String)
+27  clearfix.after().____(content(""), display(TABLE), clear(BOTH))
+      -> COMPILE: cannot find symbol  symbol:   variable TABLE
+28  group(h1, h2, h3).____(margin_top(px(0)))
+      -> COMPILE: cannot find symbol  symbol:   method group(luvs.HtmlTag,luvs.HtmlTag,luvs.HtmlTag)
+29  group(ALL, ALL.before(), ALL.after()).____(box_sizing(BORDER_BOX))
+      -> COMPILE: reference to ALL is ambiguous  both variable ALL in luvs.CssProp and variable ALL in luvs.V match
+30  id("app").____(min_height(vh(100)))
+      -> COMPILE: cannot find symbol  symbol:   method ____(luvs.CssPropertyFrag)
+31  card.____(box_shadow(shadow(0, px(1), px(3), rgba(0, 0, 0, 0.12)), shadow(0, px(1), px(2), rgba(0, 0, 0, 0.24))))
+      -> COMPILE: cannot find symbol  symbol:   method shadow(int,luvs.values.CssUnit,luvs.values.CssUnit,java.lang.String)
+32  btn.____(transition(BACKGROUND_COLOR.with(s(0.2), EASE), TRANSFORM.with(s(0.2), EASE)))
+      -> COMPILE: cannot find symbol  symbol:   method with(luvs.values.CssUnit,luvs.values.TimingFunction)
+33  btn.active().____(transform(translate_y(px(1)), scale(0.98)))
+      -> COMPILE: cannot find symbol  symbol:   method translate_y(luvs.values.CssUnit)
+34  hero.____(background(linear_gradient(deg(135), hex("#667eea"), hex("#764ba2"))))
+      -> COMPILE: cannot find symbol  symbol:   method hex(java.lang.String)
+36  content.____(width(calc(percent(100).minus(rem(2)))))
+      -> COMPILE: incompatible types: luvs.values.CalcExpression cannot be converted to java.lang.String
+37  media(max_width(px(600)), card.____(padding(px(8))))
+      -> COMPILE: incompatible types: luvs.CssPropertyFrag cannot be converted to luvs.MediaCondition
+38  media(prefers_color_scheme(DARK), $root.____(bg(hex("#121212"))))
+      -> COMPILE: cannot find symbol  symbol:   method prefers_color_scheme(java.lang.String)
+39  media(prefers_reduced_motion(REDUCE), ALL.____(animation(NONE), transition(NONE)))
+      -> COMPILE: cannot find symbol  symbol:   variable REDUCE
+41  spinner.____(animation(spin, s(1), LINEAR, INFINITE))
+      -> COMPILE: cannot find symbol  symbol:   variable INFINITE
+42  hidden.____(display(NONE).important())
+      -> COMPILE: cannot find symbol  symbol:   method important()
+43  toast.____(z_index(2147483000).important())
+      -> COMPILE: cannot find symbol  symbol:   method important()
+44  textbox.placeholder().____(color(hex("#999")))
+      -> COMPILE: cannot find symbol  symbol:   method hex(java.lang.String)
+46  btn.and(active).____(color(hex("#fff")))
+      -> COMPILE: cannot find symbol  symbol:   method hex(java.lang.String)
+== min4-tasks.txt: 12 of 50 right
+01  card.____(padding(px(16)), border_radius(px(8)), background(hex("#fff")))
+      -> COMPILE: cannot find symbol  symbol:   method hex(java.lang.String)
+02  headline.____(font_size(rem(1.5)), font_weight(600), color(hex("#222")))
+      -> COMPILE: cannot find symbol  symbol:   method hex(java.lang.String)
+03  row.____(display(FLEX), gap(px(8), px(16)), flex_wrap(WRAP))
+      -> COMPILE: method gap in class luvs.P cannot be applied to given types;  required: java.lang.CharSequence
+05  btn.hover().____(background_color(hex("#0056b3")))
+      -> COMPILE: cannot find symbol  symbol:   method hex(java.lang.String)
+06  grid.____(display(GRID), grid_template_columns(repeat(3, fr(1))), gap(rem(1)))
+      -> COMPILE: cannot find symbol  symbol:   method repeat(int,luvs.values.GridUnit)
+08  num.____(font_variant_numeric(TABULAR_NUMS))
+      -> COMPILE: cannot find symbol  symbol:   variable TABULAR_NUMS
+09  lead.____(font_style(ITALIC), line_height(1.6))
+      -> COMPILE: cannot find symbol  symbol:   variable ITALIC
+12  truncate.____(overflow(HIDDEN), white_space(NOWRAP), text_overflow(ELLIPSIS))
+      -> COMPILE: cannot find symbol  symbol:   variable NOWRAP
+13  grow.____(flex(1))
+      -> COMPILE: no suitable method found for flex(int)  method luvs.P.flex(java.lang.CharSequence) is not applicable
+14  sidebar.____(flex(0, 0, px(240)))
+      -> COMPILE: no suitable method found for flex(int,int,luvs.values.CssUnit)  method luvs.P.flex(java.lang.CharSequence) is not applicable
+15  overlay.____(position(FIXED), inset(0), z_index(1000))
+      -> COMPILE: method inset in class luvs.P cannot be applied to given types;  required: java.lang.CharSequence[]
+16  avatar.____(width(px(48)), height(px(48)), border_radius(percent(50)), object_fit(COVER))
+      -> COMPILE: cannot find symbol  symbol:   variable COVER
+17  box.____(margin(0, AUTO), max_width(px(960)))
+      -> COMPILE: method margin in class luvs.P cannot be applied to given types;  required: java.lang.CharSequence[]
+18  stack.child(ALL).sibling(ALL).____(margin_top(rem(1)))
+      -> COMPILE: reference to ALL is ambiguous  both variable ALL in luvs.CssProp and variable ALL in luvs.V match
+19  $root.____(primary.set(hex("#0d6efd")), radius.set(px(6)))
+      -> COMPILE: cannot find symbol  symbol:   method hex(java.lang.String)
+20  btn.____(background(var(primary)), border_radius(var(radius)))
+      -> COMPILE: no suitable method found for var(graded.Theme)  method luvs.V.var(java.lang.String) is not applicable
+21  btn.____(color(var(primary, BLUE)))
+      -> COMPILE: no suitable method found for var(graded.Theme,luvs.values.Color)  method luvs.V.var(java.lang.String,java.lang.CharSequence) is not applicable
+22  textbox.focus_visible().____(outline(px(2), SOLID, hex("#0d6efd")), outline_offset(px(2)))
+      -> COMPILE: cannot find symbol  symbol:   method focus_visible()
+23  stripes.descendant(li).nth_child_odd().____(background(hex("#f8f9fa")))
+      -> COMPILE: cannot find symbol  symbol:   method nth_child_odd()
+25  input.attr("type", "checkbox").____(accent_color(hex("#0d6efd")))
+      -> COMPILE: cannot find symbol  symbol:   method attr(java.lang.String,java.lang.String)
+26  button.attr("disabled").____(cursor(NOT_ALLOWED), opacity(0.5))
+      -> COMPILE: cannot find symbol  symbol:   method attr(java.lang.String)
+27  clearfix.after().____(content(""), display(TABLE), clear(BOTH))
+      -> COMPILE: cannot find symbol  symbol:   variable TABLE
+28  h1.or(h2, h3).____(margin_top(px(0)))
+      -> COMPILE: cannot find symbol  symbol:   method or(luvs.HtmlTag,luvs.HtmlTag)
+29  ALL.and(ALL.before(), ALL.after()).____(box_sizing(BORDER_BOX))
+      -> COMPILE: reference to ALL is ambiguous  both variable ALL in luvs.CssProp and variable ALL in luvs.V match
+30  id("app").____(min_height(vh(100)))
+      -> COMPILE: cannot find symbol  symbol:   method ____(luvs.CssPropertyFrag)
+31  card.____(box_shadow(shadow(px(0), px(1), px(3), rgba(0, 0, 0, 0.12)), shadow(px(0), px(1), px(2), rgba(0, 0, 0, 0.24))))
+      -> COMPILE: cannot find symbol  symbol:   method shadow(luvs.values.CssUnit,luvs.values.CssUnit,luvs.values.CssUnit,java.lang.String)
+32  btn.____(transition(BACKGROUND_COLOR.with(s(0.2), EASE), TRANSFORM.with(s(0.2), EASE)))
+      -> COMPILE: cannot find symbol  symbol:   method with(luvs.values.CssUnit,luvs.values.TimingFunction)
+33  btn.active().____(transform(translate_y(px(1)), scale(0.98)))
+      -> COMPILE: cannot find symbol  symbol:   method translate_y(luvs.values.CssUnit)
+34  hero.____(background(linear_gradient(deg(135), hex("#667eea"), hex("#764ba2"))))
+      -> COMPILE: cannot find symbol  symbol:   method hex(java.lang.String)
+36  content.____(width(calc(percent(100).minus(rem(2)))))
+      -> COMPILE: incompatible types: luvs.values.CalcExpression cannot be converted to java.lang.String
+37  media(max_width(px(600)), card.____(padding(px(8))))
+      -> COMPILE: incompatible types: luvs.CssPropertyFrag cannot be converted to luvs.MediaCondition
+38  media(prefers_color_scheme(DARK), $root.____(bg.set(hex("#121212"))))
+      -> COMPILE: cannot find symbol  symbol:   method prefers_color_scheme(java.lang.String)
+39  media(prefers_reduced_motion(REDUCE), ALL.____(animation(NONE), transition(NONE)))
+      -> COMPILE: cannot find symbol  symbol:   variable REDUCE
+41  spinner.____(animation(spin, s(1), LINEAR, INFINITE))
+      -> COMPILE: cannot find symbol  symbol:   variable INFINITE
+42  hidden.____(display(NONE).important())
+      -> COMPILE: cannot find symbol  symbol:   method important()
+43  toast.____(z_index(2147483000).important())
+      -> COMPILE: cannot find symbol  symbol:   method important()
+44  textbox.placeholder().____(color(hex("#999")))
+      -> COMPILE: cannot find symbol  symbol:   method hex(java.lang.String)
+46  btn.and(active).____(color(hex("#fff")))
+      -> COMPILE: cannot find symbol  symbol:   method hex(java.lang.String)
+== tut3-tasks.txt: 24 of 50 right
+02  headline.____(font_size(rem(1.5)), font_weight(600), color("#222"))
+      -> WRONG CSS: .headline { font-size: 1.5rem; font-weight: 6; color: #222; }
+03  row.____(display(FLEX), gap(px(8), px(16)), flex_wrap(WRAP))
+      -> COMPILE: method gap in class luvs.P cannot be applied to given types;  required: java.lang.CharSequence
+06  grid.____(display(GRID), grid_template_columns(repeat(3, fr(1))), gap(rem(1)))
+      -> COMPILE: cannot find symbol  symbol:   method repeat(int,luvs.values.GridUnit)
+08  num.____(font_variant_numeric(TABULAR_NUMS))
+      -> COMPILE: cannot find symbol  symbol:   variable TABULAR_NUMS
+09  lead.____(font_style(ITALIC), line_height(1.6))
+      -> COMPILE: cannot find symbol  symbol:   variable ITALIC
+12  truncate.____(overflow(HIDDEN), white_space(NOWRAP), text_overflow(ELLIPSIS))
+      -> COMPILE: cannot find symbol  symbol:   variable NOWRAP
+13  grow.____(flex(1))
+      -> COMPILE: no suitable method found for flex(int)  method luvs.P.flex(java.lang.CharSequence) is not applicable
+14  sidebar.____(flex(0, 0, px(240)))
+      -> COMPILE: no suitable method found for flex(int,int,luvs.values.CssUnit)  method luvs.P.flex(java.lang.CharSequence) is not applicable
+15  overlay.____(position(FIXED), inset(0), z_index(1000))
+      -> COMPILE: method inset in class luvs.P cannot be applied to given types;  required: java.lang.CharSequence[]
+16  avatar.____(width(px(48)), height(px(48)), border_radius(percent(50)), object_fit(COVER))
+      -> COMPILE: cannot find symbol  symbol:   variable COVER
+17  box.____(margin(0, AUTO), max_width(px(960)))
+      -> COMPILE: method margin in class luvs.P cannot be applied to given types;  required: java.lang.CharSequence[]
+20  btn.____(background(primary), border_radius(radius))
+      -> WRONG CSS: .btn { background: primary; border-radius: radius; }
+22  textbox.focus_visible().____(outline(px(2), SOLID, "#0d6efd"), outline_offset(px(2)))
+      -> COMPILE: cannot find symbol  symbol:   method focus_visible()
+23  stripes.descendant(li.nth_child(ODD)).____(background("#f8f9fa"))
+      -> COMPILE: cannot find symbol  symbol:   variable ODD
+26  button.attr("disabled").____(cursor(NOT_ALLOWED), opacity(0.5))
+      -> COMPILE: cannot find symbol  symbol:   method attr(java.lang.String)
+27  clearfix.after().____(content_(""), display(TABLE), clear(BOTH))
+      -> COMPILE: cannot find symbol  symbol:   variable TABLE
+28  h1.or(h2, h3).____(margin_top(ZERO))
+      -> COMPILE: cannot find symbol  symbol:   method or(luvs.HtmlTag,luvs.HtmlTag)
+31  card.____(box_shadow(shadow(0, px(1), px(3), rgba(0, 0, 0, 0.12)), shadow(0, px(1), px(2), rgba(0, 0, 0, 0.24))))
+      -> COMPILE: cannot find symbol  symbol:   method shadow(int,luvs.values.CssUnit,luvs.values.CssUnit,java.lang.String)
+32  btn.____(transition(BACKGROUND_COLOR, s(0.2), EASE, TRANSFORM, s(0.2), EASE))
+      -> WRONG CSS: .btn { transition: background-color 0.2s, ease transform, 0.2s ease; }
+33  btn.active().____(transform(translateY(px(1)), scale(0.98)))
+      -> COMPILE: method transform in class luvs.P cannot be applied to given types;  required: java.lang.CharSequence
+34  hero.____(background(linear_gradient(deg(135), "#667eea", "#764ba2")))
+      -> COMPILE: cannot find symbol  symbol:   method linear_gradient(luvs.values.CssUnit,java.lang.String,java.lang.String)
+37  media(max_width(px(600)), card.____(padding(px(8))))
+      -> COMPILE: incompatible types: luvs.CssPropertyFrag cannot be converted to luvs.MediaCondition
+39  media(prefers_reduced_motion(), $all.____(animation(NONE), transition(NONE)))
+      -> COMPILE: cannot find symbol  symbol:   method prefers_reduced_motion()
+41  spinner.____(animation(spin, s(1), LINEAR, INFINITE))
+      -> COMPILE: cannot find symbol  symbol:   variable INFINITE
+42  hidden.____(display(NONE).important())
+      -> COMPILE: cannot find symbol  symbol:   method important()
+43  toast.____(z_index(important(2147483000)))
+      -> COMPILE: incompatible types: int cannot be converted to java.lang.CharSequence
+== tut4-tasks.txt: 22 of 50 right
+02  headline.____(font_size(rem(1.5)), font_weight(600), color("#222"))
+      -> WRONG CSS: .headline { font-size: 1.5rem; font-weight: 6; color: #222; }
+03  row.____(display(FLEX), gap(px(8), px(16)), flex_wrap(WRAP))
+      -> COMPILE: method gap in class luvs.P cannot be applied to given types;  required: java.lang.CharSequence
+06  grid.____(display(GRID), grid_template_columns(repeat(3, fr(1))), gap(rem(1)))
+      -> COMPILE: cannot find symbol  symbol:   method repeat(int,luvs.values.GridUnit)
+08  num.____(font_variant_numeric(TABULAR_NUMS))
+      -> COMPILE: cannot find symbol  symbol:   variable TABULAR_NUMS
+09  lead.____(font_style(ITALIC), line_height(1.6))
+      -> COMPILE: cannot find symbol  symbol:   variable ITALIC
+12  truncate.____(overflow(HIDDEN), white_space(NOWRAP), text_overflow(ELLIPSIS))
+      -> COMPILE: cannot find symbol  symbol:   variable NOWRAP
+13  grow.____(flex(1))
+      -> COMPILE: no suitable method found for flex(int)  method luvs.P.flex(java.lang.CharSequence) is not applicable
+14  sidebar.____(flex(0, 0, px(240)))
+      -> COMPILE: no suitable method found for flex(int,int,luvs.values.CssUnit)  method luvs.P.flex(java.lang.CharSequence) is not applicable
+15  overlay.____(position(FIXED), inset(0), z_index(1000))
+      -> COMPILE: method inset in class luvs.P cannot be applied to given types;  required: java.lang.CharSequence[]
+16  avatar.____(width(px(48)), height(px(48)), border_radius(percent(50)), object_fit(COVER))
+      -> COMPILE: cannot find symbol  symbol:   variable COVER
+17  box.____(margin(0, AUTO), max_width(px(960)))
+      -> COMPILE: method margin in class luvs.P cannot be applied to given types;  required: java.lang.CharSequence[]
+20  btn.____(background(primary), border_radius(radius))
+      -> WRONG CSS: .btn { background: primary; border-radius: radius; }
+22  textbox.focus_visible().____(outline(px(2), SOLID, "#0d6efd"), outline_offset(px(2)))
+      -> COMPILE: cannot find symbol  symbol:   method focus_visible()
+23  stripes.descendant(li.nth_child(ODD)).____(background("#f8f9fa"))
+      -> COMPILE: cannot find symbol  symbol:   variable ODD
+26  button.attr("disabled").____(cursor(NOT_ALLOWED), opacity(0.5))
+      -> COMPILE: cannot find symbol  symbol:   method attr(java.lang.String)
+27  clearfix.after().____(content_(""), display(TABLE), clear(BOTH))
+      -> COMPILE: cannot find symbol  symbol:   variable TABLE
+28  h1.or(h2, h3).____(margin_top(0))
+      -> COMPILE: cannot find symbol  symbol:   method or(luvs.HtmlTag,luvs.HtmlTag)
+29  $all.or($all.before(), $all.after()).____(box_sizing(BORDER_BOX))
+      -> COMPILE: cannot find symbol  symbol:   method or(luvs.Selector,luvs.Selector)
+31  card.____(box_shadow(shadow(0, px(1), px(3), rgba(0, 0, 0, 0.12)), shadow(0, px(1), px(2), rgba(0, 0, 0, 0.24))))
+      -> COMPILE: cannot find symbol  symbol:   method shadow(int,luvs.values.CssUnit,luvs.values.CssUnit,java.lang.String)
+32  btn.____(transition(BACKGROUND_COLOR, s(0.2), EASE, TRANSFORM, s(0.2), EASE))
+      -> WRONG CSS: .btn { transition: background-color 0.2s, ease transform, 0.2s ease; }
+33  btn.active().____(transform(translateY(px(1)), scale(0.98)))
+      -> COMPILE: method transform in class luvs.P cannot be applied to given types;  required: java.lang.CharSequence
+34  hero.____(background(linear_gradient(deg(135), "#667eea", "#764ba2")))
+      -> COMPILE: cannot find symbol  symbol:   method linear_gradient(luvs.values.CssUnit,java.lang.String,java.lang.String)
+37  media(max_width(px(600)), card.____(padding(px(8))))
+      -> COMPILE: incompatible types: luvs.CssPropertyFrag cannot be converted to luvs.MediaCondition
+39  media(prefers_reduced_motion(), $all.____(animation(NONE), transition(NONE)))
+      -> COMPILE: cannot find symbol  symbol:   method prefers_reduced_motion()
+41  spinner.____(animation(spin, s(1), LINEAR, INFINITE))
+      -> COMPILE: cannot find symbol  symbol:   variable INFINITE
+42  hidden.____(display(NONE).important())
+      -> COMPILE: cannot find symbol  symbol:   method important()
+43  toast.____(z_index(important(2147483000)))
+      -> COMPILE: incompatible types: int cannot be converted to java.lang.CharSequence
+50  sticky.____(position(STICKY), top(0))
+      -> COMPILE: incompatible types: int cannot be converted to java.lang.CharSequence
+== per task (. right, C compile, W wrong css, T throws, M missing)
+01 . C . . C C . .   .card { padding: 16px; border-radius: 8px; background: #fff; }
+02 C C . W C C W W   .headline { font-size: 1.5rem; font-weight: 600; color: #222; }
+03 C C C C C C C C   .row { display: flex; gap: 8px 16px; flex-wrap: wrap; }
+05 C C . . C C . .   .btn:hover { background-color: #0056b3; }
+06 C C C C C C C C   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+08 C C C C C C C C   .num { font-variant-numeric: tabular-nums; }
+09 C C C C C C C C   .lead { font-style: italic; line-height: 1.6; }
+12 C C C C C C C C   .truncate { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+13 C C C C C C C C   .grow { flex: 1; }
+14 C C C C C C C C   .sidebar { flex: 0 0 240px; }
+15 C C . . C C C C   .overlay { position: fixed; inset: 0; z-index: 1000; }
+16 C C . . C C C C   .avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+17 C C . . . C C C   .box { margin: 0 auto; max-width: 960px; }
+18 C C . . C C . .   .stack > * + * { margin-top: 1rem; }
+19 C C . . C C . .   :root { --primary: #0d6efd; --radius: 6px; }
+20 C C . . C C W W   .btn { background: var(--primary); border-radius: var(--radius); }
+21 C C . . C C . .   .btn { color: var(--primary, blue); }
+22 C C C C C C C C   .textbox:focus-visible { outline: 2px solid #0d6efd; outline-offset: 2px; }
+23 C C . . C C C C   .stripes li:nth-child(odd) { background: #f8f9fa; }
+24 . . . . W . . .   .tabs a:not(.active) { opacity: 0.7; }
+25 C C . . C C . .   input[type="checkbox"] { accent-color: #0d6efd; }
+26 C C . . C C C C   button[disabled] { cursor: not-allowed; opacity: 0.5; }
+27 C C C C C C C C   .clearfix::after { content: ""; display: table; clear: both; }
+28 C C . . C C C C   h1, h2, h3 { margin-top: 0; }
+29 C C . . C C . C   *, *::before, *::after { box-sizing: border-box; }
+30 C C C . C C . .   #app { min-height: 100vh; }
+31 C C C C C C C C   .card { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24); }
+32 W C C W C C W W   .btn { transition: background-color 0.2s ease, transform 0.2s ease; }
+33 C C . . C C C C   .btn:active { transform: translateY(1px) scale(0.98); }
+34 C C . . C C C C   .hero { background: linear-gradient(135deg, #667eea, #764ba2); }
+36 C C . . C C . .   .content { width: calc(100% - 2rem); }
+37 C C . . C C C C   @media (max-width: 600px) { .card { padding: 8px; } }
+38 C C . . C C . .   @media (prefers-color-scheme: dark) { :root { --bg: #121212; } }
+39 C C . . C C C C   @media (prefers-reduced-motion: reduce) { * { animation: none; transition: none; } }
+40 . C . . . . . .   @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+41 C C C C C C C C   .spinner { animation: spin 1s linear infinite; }
+42 C C . . C C C C   .hidden { display: none !important; }
+43 C C C C C C C C   .toast { z-index: 2147483000 !important; }
+44 C C . . C C . .   .textbox::placeholder { color: #999; }
+46 . C . . C C . .   .btn.active { color: #fff; }
+50 . C . . . . . C   .sticky { position: sticky; top: 0; }

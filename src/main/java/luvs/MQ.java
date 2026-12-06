@@ -125,8 +125,29 @@ public final class MQ {
         return MediaCondition.feature(name, value);
     }
 
+    // ========== As a model writes them ==========
+
+    /** media(max_width(px(600)), ...): the declaration max-width: 600px is the feature (max-width: 600px). */
+    public static MediaQuery media(CssPropertyFrag feature, CssRuleFrag... content) {
+        return MediaQuery.media(MediaCondition.of(feature), content);
+    }
+
+    /** and(min_width(px(768)), max_width(px(1024))) is (min-width: 768px) and (max-width: 1024px). */
+    public static MediaCondition and(CssPropertyFrag feature, CssPropertyFrag... more) {
+        var c = MediaCondition.of(feature);
+        for (var m : more) c = c.and(m);
+        return c;
+    }
+
+    public static MediaCondition prefers_color_scheme(String scheme) { return prefersColorScheme(scheme); }
+    public static MediaCondition prefers_reduced_motion() { return prefersReducedMotion(); }
+    public static MediaCondition prefers_reduced_motion(String value) { return feature("prefers-reduced-motion", value); }
+    public static MediaCondition prefersReducedMotion(String value) { return feature("prefers-reduced-motion", value); }
+    public static MediaCondition prefers_contrast(String value) { return prefersContrast(value); }
+
     // ========== Constants ==========
 
+    public static final String REDUCE = "reduce", NO_PREFERENCE = "no-preference";
     public static final String DARK = MediaCondition.DARK;
     public static final String LIGHT = MediaCondition.LIGHT;
     public static final String PORTRAIT = MediaCondition.PORTRAIT;

@@ -42,6 +42,21 @@ public final class MediaCondition implements DelegatedCharSeq {
         return new MediaCondition(this.value + ", " + other.value);
     }
 
+    /** minWidth(px(768)).and(max_width(px(1024))): a declaration is the feature (max-width: 1024px). */
+    public MediaCondition and(CssPropertyFrag feature) {
+        return and(of(feature));
+    }
+
+    public MediaCondition or(CssPropertyFrag feature) {
+        return or(of(feature));
+    }
+
+    /** A declaration as a media feature: max_width(px(600)) is (max-width: 600px). */
+    public static MediaCondition of(CssPropertyFrag feature) {
+        if (!(feature instanceof CssProperty p)) throw new IllegalArgumentException("A media feature is one declaration, such as max_width(px(600)); got " + feature);
+        return feature(p.getName(), p.getValue());
+    }
+
     // ========== Static Factories: Media Types ==========
 
     public static MediaCondition screen() {

@@ -6,9 +6,10 @@ import luvs.values.*;
 
 /**
  * Static factory for creating CSS Properties (P).
- * Methods are named in snake_case to mirror CSS property names.
+ * Methods are named in snake_case to mirror CSS property names. P inherits the rest of CSS from {@link PShorthands}
+ * (several values: gap(px(8), px(16))), {@link PNumbers} (numbers: flex(1), margin(0)) and the standard properties in PText and the others.
  */
-public final class P {
+public final class P extends PShorthands {
 
     private P() {} // Utility class
 
@@ -72,12 +73,10 @@ public final class P {
     public static CssPropertyFrag font_size(CharSequence value) { return prop("font-size", value); }
 
     public static CssPropertyFrag font_weight(FontWeight value) { return prop("font-weight", value); }
-    public static CssPropertyFrag font_weight(int value) { 
-        double x = value/100;
-        int xi = (int)x;
-        if(xi!=x)throw new IllegalArgumentException("Not a valid font weight "+value);
-        if(xi>=1 && xi<=9)return prop("font-weight", xi+""); 
-        throw new IllegalArgumentException("Not a valid font weight "+value);
+    /** font_weight(600) is font-weight: 600 (any weight from 1 to 1000). */
+    public static CssPropertyFrag font_weight(int value) {
+        if (value < 1 || value > 1000) throw new IllegalArgumentException("Not a valid font weight " + value + ": 1 to 1000, as 400 or 700");
+        return prop("font-weight", Integer.toString(value));
     }
     public static CssPropertyFrag font_weight(CharSequence value) { return prop("font-weight", value); }
 
@@ -166,7 +165,7 @@ public final class P {
      * @param color shadow color
      */
     public static CssPropertyFrag box_shadow(CharSequence offsetX, CharSequence offsetY, CharSequence blurRadius, CharSequence color) {
-        return prop("box-shadow", toStr(offsetX) + " " + toStr(offsetY) + " " + toStr(blurRadius) + " " + toStr(color));
+        return prop("box-shadow", CssText.layers(offsetX, offsetY, blurRadius, color));
     }
 
     /**
@@ -178,7 +177,7 @@ public final class P {
      * @param color shadow color
      */
     public static CssPropertyFrag box_shadow(CharSequence offsetX, CharSequence offsetY, CharSequence blurRadius, CharSequence spreadRadius, CharSequence color) {
-        return prop("box-shadow", toStr(offsetX) + " " + toStr(offsetY) + " " + toStr(blurRadius) + " " + toStr(spreadRadius) + " " + toStr(color));
+        return prop("box-shadow", CssText.layers(offsetX, offsetY, blurRadius, spreadRadius, color));
     }
 
     // --- Layout ---
@@ -306,7 +305,8 @@ public final class P {
     public static CssPropertyFrag filter(CharSequence value) { return prop("filter", value); }
 
     // --- Pseudo-element content ---
-    public static CssPropertyFrag content(CharSequence value) { return prop("content", value); }
+    /** content_("") is content: "" and content_("→") is content: "→"; keywords, functions and quoted text are written as given. */
+    public static CssPropertyFrag content(CharSequence value) { return prop("content", CssText.contentValue(value)); }
     public static CssPropertyFrag content_(CharSequence value) { return content(value); } // name is also an HTML attribute
 
     // --- CSS Counters ---
@@ -329,7 +329,7 @@ public final class P {
      * @param duration duration (e.g., "0.3s", "200ms")
      */
     public static CssPropertyFrag transition(CharSequence property, CharSequence duration) {
-        return prop("transition", toStr(property) + " " + toStr(duration));
+        return prop("transition", CssText.transitions(property, duration));
     }
 
     /**
@@ -339,7 +339,7 @@ public final class P {
      * @param timingFunction timing function (e.g., "ease", "linear", "ease-in-out")
      */
     public static CssPropertyFrag transition(CharSequence property, CharSequence duration, CharSequence timingFunction) {
-        return prop("transition", toStr(property) + " " + toStr(duration) + " " + toStr(timingFunction));
+        return prop("transition", CssText.transitions(property, duration, timingFunction));
     }
 
     /**
@@ -359,23 +359,11 @@ public final class P {
     }
 
     /**
-     * Creates multiple transitions with property-duration pairs.
-     * Usage: transition(TRANSFORM, s(0.2), BOX_SHADOW, s(0.2))
-     * @param propertyDurationPairs alternating property and duration values (must be even number)
+     * Several transitions: transition(TRANSFORM, s(0.2), BOX_SHADOW, s(0.2), EASE) is "transform 0.2s, box-shadow 0.2s ease".
+     * A new transition starts at each property after a duration or timing function; a whole one ("opacity 0.2s") stands alone.
      */
     public static CssPropertyFrag transition(CharSequence... propertyDurationPairs) {
-        if (propertyDurationPairs.length == 1) {
-            // Single value - use existing single-value method
-            return prop("transition", propertyDurationPairs[0]);
-        }
-        if (propertyDurationPairs.length % 2 != 0) {
-            throw new IllegalArgumentException("Must provide property-duration pairs (even number of arguments). Got " + propertyDurationPairs.length);
-        }
-        java.util.List<String> transitions = new java.util.ArrayList<>();
-        for (int i = 0; i < propertyDurationPairs.length; i += 2) {
-            transitions.add(toStr(propertyDurationPairs[i]) + " " + toStr(propertyDurationPairs[i + 1]));
-        }
-        return prop("transition", String.join(", ", transitions));
+        return prop("transition", CssText.transitions(propertyDurationPairs));
     }
 
     public static CssPropertyFrag transition_property(CharSequence value) { return prop("transition-property", value); }
@@ -392,7 +380,7 @@ public final class P {
      * @param duration duration (e.g., s(0.5), ms(300))
      */
     public static CssPropertyFrag animation(CharSequence name, CharSequence duration) {
-        return prop("animation", toStr(name) + " " + toStr(duration));
+        return prop("animation", CssText.layers(name, duration));
     }
 
     /**
@@ -403,7 +391,7 @@ public final class P {
      * @param timingFunction timing function (e.g., "ease", "linear", "ease-in-out")
      */
     public static CssPropertyFrag animation(CharSequence name, CharSequence duration, CharSequence timingFunction) {
-        return prop("animation", toStr(name) + " " + toStr(duration) + " " + toStr(timingFunction));
+        return prop("animation", CssText.layers(name, duration, timingFunction));
     }
 
     /**
@@ -415,7 +403,7 @@ public final class P {
      * @param delay delay before animation starts
      */
     public static CssPropertyFrag animation(CharSequence name, CharSequence duration, CharSequence timingFunction, CharSequence delay) {
-        return prop("animation", toStr(name) + " " + toStr(duration) + " " + toStr(timingFunction) + " " + toStr(delay));
+        return prop("animation", CssText.layers(name, duration, timingFunction, delay));
     }
 
     public static CssPropertyFrag animation_name(CharSequence value) { return prop("animation-name", value); }

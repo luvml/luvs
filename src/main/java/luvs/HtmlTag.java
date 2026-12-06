@@ -11,7 +11,9 @@ public enum HtmlTag implements DelegatedCharSeq,
                                 PseudoClassMixin,
                                 NegatedPseudoClassMixin,
                                 PseudoElementMixin,
-                                CombinatorMixin {
+                                CombinatorMixin,
+                                SnakePseudoMixin,
+                                TagPseudoMixin {
     // Special CSS selectors
     $root,        // :root pseudo-class
     $all,         // Universal selector: *
