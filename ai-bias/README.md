@@ -26,7 +26,7 @@ A miss several runs share is an entry for `ai-expectations.md`: change the API t
 
 The same answers (runs 1 and 2), graded against luvs 2.5 and then 2.6:
 
-- minimal prompt: 14 and 10 of 50 became 44 and 43; held out, 5 and 4 of 30 became 28 and 27
+- minimal prompt: 14 and 10 of 50 became 44 and 43; held out, 5 and 4 of 30 became 28 and 28
 - tutorial: 36 and 36 of 50 became 48 and 50; held out, 18 and 15 of 30 became 29 and 29
 
 Fresh runs written for 2.6 and its tutorial (runs 3 and 4), graded against 2.6:
