@@ -1,0 +1,30 @@
+== min1-tasks2.txt: 29 of 30 right
+21  keyframes("fade_in", from(opacity(0)), to(opacity(1)))
+      -> WRONG CSS: @keyframes fade_in { from { opacity: 0; } to { opacity: 1; } }
+== min2-tasks2.txt: 29 of 30 right
+21  keyframes("fade-in", at(0).____(opacity(0)), at(100).____(opacity(1)))
+      -> COMPILE: cannot find symbol  symbol:   method at(int)
+== tut1-tasks2.txt: 30 of 30 right
+== tut2-tasks2.txt: 30 of 30 right
+== min3-tasks2.txt: 26 of 30 right
+15  ul.child(li).last_child().____(border_bottom(NONE))
+      -> WRONG CSS: ul > li:last-child { border-bottom: none; }
+18  $root.____(gap(px(12)))
+      -> WRONG CSS: :root { gap: 12px; }
+21  keyframes("fade-in", percent(0, opacity(0)), percent(100, opacity(1)))
+      -> COMPILE: method percent in class luvs.V cannot be applied to given types;  required: java.lang.Number
+22  modal.____(animation(FADE_IN, s(0.3), EASE_OUT, FORWARDS))
+      -> COMPILE: cannot find symbol  symbol:   variable FADE_IN
+== min4-tasks2.txt: 28 of 30 right
+21  keyframes("fade-in", at(percent(0), opacity(0)), at(percent(100), opacity(1)))
+      -> COMPILE: cannot find symbol  symbol:   method at(luvs.values.CssUnit,luvs.CssPropertyFrag)
+23  highlight(match).____(background_color(YELLOW))
+      -> COMPILE: cannot find symbol  symbol:   variable match
+== tut3-tasks2.txt: 30 of 30 right
+== tut4-tasks2.txt: 30 of 30 right
+== per task (. right, C compile, W wrong css, T throws, M missing)
+15 . . . . W . . .   ul li:last-child { border-bottom: none; }
+18 . . . . W . . .   :root { --gap: 12px; }
+21 W C . . C C . .   @keyframes fade-in { 0% { opacity: 0; } 100% { opacity: 1; } }
+22 . . . . C . . .   .modal { animation: fade-in 0.3s ease-out forwards; }
+23 . . . . . C . .   ::highlight(match) { background-color: yellow; }

@@ -15,7 +15,7 @@ public abstract class VFunctions implements CssPropNames {
     /** A hex colour: hex("#0d6efd") or hex("0d6efd") is #0d6efd. */
     public static String hex(String digits) {
         var d = digits.startsWith("#") ? digits.substring(1) : digits;
-        if (!d.matches("[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8}")) throw new IllegalArgumentException("hex(\"" + digits + "\"): not a hex colour");
+        if (!isHexDigits(d)) throw new IllegalArgumentException("hex(\"" + digits + "\"): not a hex colour");
         return "#" + d;
     }
 

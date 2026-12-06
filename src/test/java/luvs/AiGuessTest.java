@@ -20,7 +20,7 @@ import org.junit.jupiter.api.Test;
  * Each line was a compile error or wrong CSS in luvs 2.5.
  */
 class AiGuessTest {
-    enum Cls implements CssClass { card, btn, active, stack, stripes, word }
+    enum Cls implements CssClass { card, btn, active, stack, stripes, word, btn_primary }
     enum Theme implements CssVariable { primary, gap_size }
 
     static void css(String expected, CharSequence actual) {
@@ -39,6 +39,19 @@ class AiGuessTest {
         css("content: none;", content_(NONE));
         css("content: attr(data-label);", content_("attr(data-label)"));
         assertThrows(IllegalArgumentException.class, () -> Cls.stack.child(ALL));
+        // taught, not changed: a class is its constant's name, in CSS and in luvml's class_(..) alike
+        css(".btn_primary { color: red; }", Cls.btn_primary.____(color(RED)));
+        assertEquals("<p class=\"btn_primary\"></p>", luvml.o.HtmlRenderer.asString(p(class_(Cls.btn_primary))));
+    }
+
+    @Test
+    void numbersAsBefore() {
+        css("16px 1.5px 16.0px 0 0.2s 300ms 1s 1fr 1.5fr", spaced(px(16), px(1.5), px(16.0), px(0.0), s(0.2), ms(300), s(1.0), fr(1), fr(1.5)));
+        css("var(--x) var(--x, red)", var("x") + " " + var("x", RED));
+    }
+
+    static String spaced(CharSequence... values) {
+        return String.join(" ", java.util.Arrays.stream(values).map(Object::toString).toList());
     }
 
     @Test

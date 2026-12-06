@@ -60,8 +60,27 @@ final class CssText {
     static final Set<String> TIMING_KEYWORDS = Set.of("ease", "linear", "ease-in", "ease-out", "ease-in-out", "step-start", "step-end", "allow-discrete");
 
     static boolean isTiming(CharSequence p, String s) {
-        return p instanceof luvs.values.Time || p instanceof luvs.values.TimingFunction || s.matches("-?\\d*\\.?\\d+m?s")
+        return p instanceof luvs.values.Time || p instanceof luvs.values.TimingFunction || isDuration(s)
             || TIMING_KEYWORDS.contains(s) || s.startsWith("cubic-bezier(") || s.startsWith("steps(") || s.startsWith("linear(");
+    }
+
+    /** "0.2s", "200ms", "-1s": a number then s or ms (no regex, which would weigh on a TeaVM bundle). */
+    static boolean isDuration(String s) {
+        var end = s.endsWith("ms") ? s.length() - 2 : s.endsWith("s") ? s.length() - 1 : -1;
+        if (end <= 0) return false;
+        var digits = 0;
+        for (var i = 0; i < end; i++) {
+            var c = s.charAt(i);
+            if (Character.isDigit(c)) digits++;
+            else if (!(c == '.' || (c == '-' && i == 0))) return false;
+        }
+        return digits > 0;
+    }
+
+    static boolean isHexDigits(String s) {
+        if (s.length() != 3 && s.length() != 4 && s.length() != 6 && s.length() != 8) return false;
+        for (var c : s.toCharArray()) if (Character.digit(c, 16) < 0) return false;
+        return true;
     }
 
     static String number(Number n) {
