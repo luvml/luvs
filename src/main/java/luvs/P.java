@@ -1,7 +1,5 @@
 package luvs;
 
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
 import luvs.values.*;
 
 /**
@@ -23,15 +21,15 @@ public final class P extends PShorthands {
     }
 
     private static String joinValues(CharSequence... values) {
-        return Stream.of(values).map(P::toStr).collect(Collectors.joining(" "));
+        return CssText.spaced(values);
     }
 
     private static String joinSpace(CharSequence... values) {
-        return Stream.of(values).map(P::toStr).collect(Collectors.joining(" "));
+        return CssText.spaced(values);
     }
 
     private static String joinComma(CharSequence... values) {
-        return Stream.of(values).map(P::toStr).collect(Collectors.joining(", "));
+        return CssText.commas(values);
     }
 
     public static CssPropertyFrag prop(String name, CharSequence value) {

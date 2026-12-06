@@ -31,7 +31,7 @@ public class Time implements DelegatedCharSeq, CssUnit {
         if (value instanceof Double || value instanceof Float) {
             double d = value.doubleValue();
             if (d == (long) d) {
-                return String.format("%d%s", (long) d, unit);
+                return (long) d + unit.toString();
             }
         }
         return value + unit.toString();

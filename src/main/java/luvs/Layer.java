@@ -104,10 +104,7 @@ public non-sealed class Layer implements CssRuleFrag {
         sb.append(" {\n");
 
         for (Object item : content) {
-            String[] lines = item.toString().split("\n");
-            for (String line : lines) {
-                sb.append("    ").append(line).append("\n");
-            }
+            CssText.indentLines(sb, item.toString());
             sb.append("\n");
         }
 

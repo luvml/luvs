@@ -1,7 +1,6 @@
 package luvs;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
@@ -100,10 +99,7 @@ public non-sealed class ContainerQuery implements CssRuleFrag {
         sb.append(condition).append(" {\n");
 
         for (var rule : rules) {
-            String[] lines = rule.toString().split("\n");
-            for (String line : lines) {
-                sb.append("    ").append(line).append("\n");
-            }
+            CssText.indentLines(sb, rule.toString());
             sb.append("\n");
         }
 

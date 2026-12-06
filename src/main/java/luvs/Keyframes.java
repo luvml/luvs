@@ -1,7 +1,5 @@
 package luvs;
 
-import java.util.Arrays;
-import java.util.stream.Collectors;
 
 /**
  * Represents a CSS @keyframes rule.
@@ -32,9 +30,7 @@ public class Keyframes implements CharSequence {
      */
     @Override
     public String toString() {
-        String stepsStr = Arrays.stream(steps)
-            .map(KeyframeStep::toString)
-            .collect(Collectors.joining("\n  "));
+        String stepsStr = CssText.join("\n  ", steps);
         return "@keyframes " + name + " {\n  " + stepsStr + "\n}";
     }
 
@@ -70,9 +66,7 @@ public class Keyframes implements CharSequence {
 
         @Override
         public String toString() {
-            String propsStr = Arrays.stream(properties)
-                .map(CssPropertyFrag::toString)
-                .collect(Collectors.joining(" "));
+            String propsStr = CssText.join(" ", properties);
             return selector + " { " + propsStr + " }";
         }
     }

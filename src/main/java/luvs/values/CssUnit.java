@@ -22,7 +22,7 @@ public interface CssUnit extends DelegatedCharSeq {
         // Avoid scientific notation for doubles like 1.0E-4
         if (getValue() instanceof Double || getValue() instanceof Float) {
              if (getValue().doubleValue() == 0) return "0";
-             return String.format("%s%s", getValue(), getUnit());
+             return getValue() + getUnit();
         }
         return getValue() + getUnit();
     }

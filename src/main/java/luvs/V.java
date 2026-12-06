@@ -1,8 +1,6 @@
 package luvs;
 
 import luvs.values.*;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 /**
  * Static factory for creating CSS Values (V).
@@ -21,7 +19,9 @@ public final class V extends VAliases {
     }
 
     private static String joinValues(CharSequence... values) {
-        return Stream.of(values).map(V::toStr).collect(Collectors.joining(", "));
+        var b = new StringBuilder();
+        for (var i = 0; i < values.length; i++) b.append(i > 0 ? ", " : "").append(toStr(values[i]));
+        return b.toString();
     }
 
     public static CssUnit pct(Number value) { return new Length(value, LengthUnit.PERCENT); }
@@ -203,7 +203,7 @@ public final class V extends VAliases {
      * @return The string "var(--varName)".
      */
     public static String var(String varName) {
-        return String.format("var(--%s)", varName);
+        return "var(--" + varName + ")";
     }
     
     /**
@@ -213,7 +213,7 @@ public final class V extends VAliases {
      * @return The string "var(--varName, fallback)".
      */
     public static String var(String varName, CharSequence fallback) {
-        return String.format("var(--%s, %s)", varName, toStr(fallback));
+        return "var(--" + varName + ", " + toStr(fallback) + ")";
     }
 
     /**

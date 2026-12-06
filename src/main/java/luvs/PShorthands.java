@@ -2,8 +2,6 @@ package luvs;
 
 import static luvs.CssText.*;
 
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 /**
  * Part of {@link P}, which inherits these: properties whose value has several parts take them as arguments,
@@ -52,7 +50,12 @@ public abstract class PShorthands extends PNumbers {
 
     /** grid_template_areas("header header", "sidebar main"): each row is quoted. */
     public static CssPropertyFrag grid_template_areas(CharSequence... rows) {
-        return new CssProperty("grid-template-areas", Stream.of(rows).map(CssText::str).map(r -> r.startsWith("\"") ? r : "\"" + r + "\"").collect(Collectors.joining(" ")));
+        var quoted = new String[rows.length];
+        for (var i = 0; i < rows.length; i++) {
+            var r = str(rows[i]);
+            quoted[i] = r.startsWith("\"") ? r : "\"" + r + "\"";
+        }
+        return new CssProperty("grid-template-areas", String.join(" ", quoted));
     }
 
     public static String grid_repeat(int count, CharSequence... tracks) { return V.repeat(count, tracks); }

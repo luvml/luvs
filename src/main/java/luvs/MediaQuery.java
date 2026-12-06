@@ -1,10 +1,8 @@
 package luvs;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
-import java.util.stream.Collectors;
 
 /**
  * Represents a CSS {@code @media} rule containing CSS rules.
@@ -95,10 +93,7 @@ public non-sealed class MediaQuery implements CssRuleFrag {
             if (i > 0) {
                 sb.append("\n");
             }
-            String ruleStr = rules[i].delegatedCharSeqVal();
-            for (String line : ruleStr.split("\n")) {
-                sb.append("    ").append(line).append("\n");
-            }
+            CssText.indentLines(sb, rules[i].delegatedCharSeqVal());
         }
 
         sb.append("}");

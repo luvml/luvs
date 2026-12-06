@@ -1,7 +1,5 @@
 package luvs;
 
-import java.util.Arrays;
-import java.util.stream.Collectors;
 
 /**
  * Represents a CSS {@code @font-face} rule for defining custom fonts.
@@ -37,9 +35,7 @@ public non-sealed class FontFace implements CssRuleFrag {
 
     @Override
     public String delegatedCharSeqVal() {
-        String descriptorsStr = Arrays.stream(descriptors)
-            .map(FontDescriptor::toString)
-            .collect(Collectors.joining("\n    "));
+        String descriptorsStr = CssText.join("\n    ", descriptors);
         return "@font-face {\n    " + descriptorsStr + "\n}";
     }
 
@@ -87,9 +83,7 @@ public non-sealed class FontFace implements CssRuleFrag {
      * Example: src(url("font.woff2"), url("font.woff"))
      */
     public static FontDescriptor src(CharSequence... sources) {
-        String value = Arrays.stream(sources)
-            .map(CharSequence::toString)
-            .collect(Collectors.joining(", "));
+        String value = CssText.join(", ", sources);
         return new FontDescriptor("src", value);
     }
 

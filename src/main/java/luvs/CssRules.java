@@ -2,7 +2,6 @@ package luvs;
 
 import java.util.Arrays;
 import java.util.Collection;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 /**
@@ -44,9 +43,7 @@ public final class CssRules implements CssRuleFrag {
     public String delegatedCharSeqVal() {
         // If there are keyframes, output them first, then ordered fragments
         if (keyframes.length > 0) {
-            String keyframesStr = Arrays.stream(keyframes)
-                .map(Keyframes::toString)
-                .collect(Collectors.joining("\n\n"));
+            String keyframesStr = CssText.join("\n\n", keyframes);
 
             String fragmentsStr = renderOrderedFragments();
 

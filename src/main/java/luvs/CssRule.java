@@ -1,7 +1,5 @@
 package luvs;
 
-import java.util.Arrays;
-import java.util.stream.Collectors;
 import luvx.DelegatedCharSeq;
 
 /**
@@ -41,13 +39,7 @@ public non-sealed class CssRule implements CssRuleFrag {
     public String delegatedCharSeqVal() {
         StringBuilder sb = new StringBuilder();
         sb.append(selector).append(" {\n");
-        String propertiesStr = Arrays.stream(properties)
-                .map(CssPropertyFrag::toString)
-                .collect(Collectors.joining("\n"));
-        // Indent properties for readability
-        for (String line : propertiesStr.split("\n")) {
-            sb.append("    ").append(line).append("\n");
-        }
+        CssText.indentLines(sb, CssText.join("\n", properties));
         sb.append("}");
         return sb.toString();
     }

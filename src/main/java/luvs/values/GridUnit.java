@@ -24,9 +24,9 @@ public record GridUnit(double value) implements CssUnit, DelegatedCharSeq {
     public String delegatedCharSeqVal() {
         // Remove unnecessary decimal for whole numbers
         if (value == (long) value) {
-            return String.format("%dfr", (long) value);
+            return (long) value + "fr";
         }
-        return String.format("%sfr", value);
+        return value + "fr";
     }
 
     @Override

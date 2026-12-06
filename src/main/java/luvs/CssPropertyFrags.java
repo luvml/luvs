@@ -3,7 +3,6 @@ package luvs;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.stream.Collectors;
 
 public non-sealed class CssPropertyFrags  implements CssPropertyFrag {
 
@@ -45,9 +44,7 @@ public non-sealed class CssPropertyFrags  implements CssPropertyFrag {
     
     @Override
     public String delegatedCharSeqVal() {
-        return flattened().stream()
-            .map(CssProperty::delegatedCharSeqVal)
-            .collect(Collectors.joining("\n"));
+        return CssText.join("\n", flattened());
     }
 
     @Override
