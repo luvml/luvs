@@ -1,6 +1,6 @@
 # luvs properties and modern CSS
 
-Moved out of luvs_tutorial.md: examples of the newer property families and colour functions. Most properties take a `CharSequence`; run `jacli api --name <property>` to see whether a typed overload (an enum or a unit value) exists before writing a string.
+Examples of the newer property families and colour functions. Most properties take a `CharSequence`; run `jacli api --name <property>` to see whether a typed overload (an enum or a unit value) exists before writing a string.
 
 ## New CSS Properties
 
@@ -168,8 +168,8 @@ div.____(
     // → border-color: oklch(from var(--accent) l c h / 0.8);
 
     // OKLAB
-    box_shadow(oklabFrom("#ff0000", "l a b / 0.6"))
-    // → box-shadow: oklab(from #ff0000 l a b / 0.6);
+    outline_color(oklabFrom("#ff0000", "l a b / 0.6"))
+    // → outline-color: oklab(from #ff0000 l a b / 0.6);
 );
 ```
 

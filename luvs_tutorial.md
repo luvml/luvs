@@ -2,7 +2,7 @@
 
 Type-safe CSS in Java. The Java you write mirrors the CSS it produces, with compile-time checking, IDE navigation (ctrl+click, find-all-references, rename-symbol) and full composability.
 
-> **Surprised by the API? Read [ai-expectations.md](../luvml/ai-expectations.md), and add to it.** It lists each place where what an AI writes by instinct differs from what luvml / luvs does, with the workaround and a proposed fix. The aim is an API that can be written by guess.
+> **Surprised by the API? Read [ai-expectations.md](https://github.com/luvml/luvml/blob/main/ai-expectations.md), and add to it.** It lists each place where what an AI writes by instinct differs from what luvml / luvs does, with the workaround and a proposed fix. The aim is an API that can be written by guess.
 
 ## Maven co-ordinates
 ```
@@ -15,7 +15,7 @@ Type-safe CSS in Java. The Java you write mirrors the CSS it produces, with comp
 
 With luvml, use luvml 2.7 or later, which writes a class constant in `class_(..)` the way luvs does.
 
-GitHub repo: https://github.com/luvml/luvml. Related: **[luvml](../luvml/luvml_tutorial.md)** (type-safe HTML; read its "Names" section too, the two libraries share one import set).
+GitHub repo: https://github.com/luvml/luvs. Related: **[luvml](https://github.com/luvml/luvml/blob/main/luvml_tutorial.md)** (type-safe HTML; read its "Names" section too, the two libraries share one import set).
 
 ## Looking things up: `jacli`
 

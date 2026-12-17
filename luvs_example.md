@@ -1,6 +1,6 @@
 # luvs complete example
 
-Moved out of luvs_tutorial.md: a small application using luvs and luvml together. Compiled and run. Put the file in a named package: Java cannot `import static` from the default package, so `import static app.TodoApp.Cls.*;` needs `package app;`.
+A small application using luvs and luvml together: one file with the class names, the variables, the stylesheet and the page. The rest of the language is in the [tutorial](luvs_tutorial.md). Put the file in a named package: Java cannot `import static` from the default package, so `import static app.TodoApp.Cls.*;` needs `package app;`.
 
 ```java
 package app;
@@ -54,4 +54,4 @@ public class TodoApp {
 }
 ```
 
-Key points: CSS variables in `:root`, a universal reset with `$all`, enum class names (compile-time safe, IDE navigation), pseudo-classes (`.hover()`, `.disabled()`), `P.opacity` qualified because `opacity` is also in `V`, and the doctype as a node (`html5()`) rather than a printed string.
+Key points: CSS variables in `:root`, a universal reset with `$all`, enum class names (compile-time safe, IDE navigation), pseudo-classes (`.hover()`, `.disabled()`), and the doctype as a node (`html5()`) rather than a printed string. The constant `todo_list` is the class `todo-list`, in the stylesheet and in the page alike.

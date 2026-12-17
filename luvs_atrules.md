@@ -1,6 +1,6 @@
 # luvs at-rules
 
-Moved out of luvs_tutorial.md: `@font-face`, `@supports`, `@container` and `@layer`. Keyframes and `@media` are in the tutorial. Every example here was compiled and its output checked.
+`@font-face`, `@supports`, `@container` and `@layer`. Keyframes and `@media` are in the tutorial. Every example here was compiled and its output checked.
 
 All of these blocks go straight into `rules(...)` next to ordinary rules (today that goes through the deprecated `rules(Object...)` overload, so javac prints a deprecation warning). Import each of these classes statically only when you use it: `ContainerQuery` and `MQ` both define `minWidth` / `maxWidth`, and `Supports` and `MQ` both define `condition`, so two of them imported unqualified make the call ambiguous. Otherwise qualify the call (`Supports.supports(...)`, `ContainerQuery.container(...)`).
 

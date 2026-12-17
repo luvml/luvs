@@ -1,6 +1,6 @@
 # luvs patterns
 
-Moved out of luvs_tutorial.md: ways to organize a larger stylesheet, reusable property bundles and utility-first styles. None of this is needed to write your first stylesheet. Every example here was compiled and its output checked.
+Ways to organize a larger stylesheet, reusable property bundles and utility-first styles. None of this is needed to write your first stylesheet. Every example here was compiled and its output checked.
 
 ## Start simple, then migrate to co-located components
 
@@ -62,6 +62,26 @@ var page = html(
 ```
 
 This is similar to splitting CSS across multiple `.css` files, but with the advantage of compile-time safety and IDE navigation across all files.
+
+A rule with several properties reads best with one property per line, as in a `.css` file, and an IDE that colours each pair of brackets differently (rainbow brackets) makes the nesting easy to follow:
+
+```java
+public static CssRules appRules() {
+    return rules(
+
+        main.____(
+            width(percent(80)),
+            margin(ZERO, AUTO)
+        ),
+
+        card.____(
+            background(WHITE),
+            border_radius(px(8)),
+            padding(rem(1.5))
+        )
+    );
+}
+```
 
 ### Co-located component styles
 
@@ -160,10 +180,10 @@ rules(
 ```
 
 ```css
-.btn_primary { background: #007bff; color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 6px; cursor: pointer; transition: background 0.2s; }
-.btn_primary:hover { background: #0056b3; }
-.btn_primary:disabled { opacity: 0.5; cursor: not-allowed; }
-/* ... and the same three rules for .btn_danger */
+.btn-primary { background: #007bff; color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 6px; cursor: pointer; transition: background 0.2s; }
+.btn-primary:hover { background: #0056b3; }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+/* ... and the same three rules for .btn-danger */
 ```
 
 More examples:
